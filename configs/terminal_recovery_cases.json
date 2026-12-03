@@ -1,0 +1,679 @@
+{
+  "description": "Four archived terminal states; robot 1 velocity reset to exact rest as in section-8 corner 2x2. No outcome filtering.",
+  "cases": [
+    {
+      "case_id": "priority_1_speed_0.35_drive_shared",
+      "configuration": {
+        "common": {
+          "shape": {
+            "half_length": 0.5,
+            "half_width": 0.3
+          },
+          "drive": {
+            "b_v": 1.0,
+            "b_omega": 1.0,
+            "a_min": -1.8,
+            "a_max": 1.8,
+            "alpha_max": 1.3,
+            "damping_v_bound": 0.3,
+            "damping_omega_bound": 0.3,
+            "damping_v_slope": 0.25,
+            "damping_omega_slope": 0.2
+          },
+          "geometry": {
+            "epsilon_d": 0.001,
+            "epsilon_s": 0.001,
+            "kappa": 100.0,
+            "pair_clearance": 0.0205,
+            "wall_clearance": 0.0205
+          },
+          "braking": {
+            "a_eff": 0.5,
+            "eta": 0.9,
+            "epsilon_h": 0.0001,
+            "k2": 2.0
+          },
+          "parallel": {
+            "angle_activation": 0.10471975511965977,
+            "clearance_activation": 0.15,
+            "k_omega": 2.0
+          },
+          "stopping": {
+            "dt": 0.02,
+            "v_max": 0.6,
+            "v_min": -0.1,
+            "omega_max": 0.6,
+            "omega_max_reverse": 0.5,
+            "k_v": 50.0,
+            "k_omega": 20.0,
+            "a_stop": 0.5,
+            "alpha_stop": 0.5,
+            "gamma_v": 9.0,
+            "gamma_omega": 8.0
+          },
+          "qp": {
+            "control_weights": [
+              1.0,
+              0.3
+            ],
+            "clf_penalty": 0.2,
+            "safety_weight": 100.0,
+            "parallel_weight": 10.0,
+            "slack_quadratic": 10.0,
+            "brake_regularization": 0.001,
+            "feasibility_tolerance": 1e-09
+          },
+          "robustness": {
+            "k2": 2.0,
+            "gain_error": [
+              0.0,
+              0.0
+            ],
+            "drift_error": 0.0,
+            "temporal_lipschitz": 0.0
+          },
+          "pocket_budget": {},
+          "safety_substeps": 10,
+          "nominal": {
+            "speed_gain": 3.0,
+            "heading_gain": 2.5,
+            "omega_gain": 10.0,
+            "circulation_gain": 1.6,
+            "circulation_beta": 0.35,
+            "lane_tracking_gain": 3.0,
+            "goal_position_tolerance": 0.08,
+            "goal_heading_tolerance": 0.08726646259971647
+          },
+          "required_clearance_m": 0.02
+        },
+        "scenario": {
+          "name": "terminal_priority_1_speed_0.35_drive_shared",
+          "world": {
+            "type": "corridor",
+            "x_min": -4.0,
+            "x_max": 4.0,
+            "width": 1.45
+          },
+          "initial_states": [
+            [
+              3.1986483682999767,
+              0.0008167045472364684,
+              0.029219786089755596,
+              0.0,
+              0.0
+            ],
+            [
+              -3.4057596225327935,
+              -0.14930225011015213,
+              3.861385611211222,
+              0.0,
+              0.0
+            ]
+          ],
+          "goals": [
+            [
+              3.2,
+              -0.0,
+              0
+            ],
+            [
+              -3.2,
+              0.0,
+              3.141592653589793
+            ]
+          ],
+          "routes": [
+            [],
+            []
+          ],
+          "route_classes": [
+            [
+              "narrow"
+            ],
+            [
+              "narrow"
+            ]
+          ],
+          "route_lanes": {
+            "narrow_offset": 0.3625,
+            "wide_offset": 0.3625,
+            "ramp_m": 2.0,
+            "wide_circulation": false
+          },
+          "waypoint_switch_m": 0.1,
+          "cruise_speed": 0.35,
+          "max_time": 25.0,
+          "priorities": {
+            "mode": "uniform",
+            "value": 1.0
+          },
+          "stagnation_window_s": 5.0,
+          "stagnation_position_span_m": 0.01,
+          "stagnation_goal_progress_m": 0.01,
+          "profile_control_chain": true,
+          "drive_overrides": [
+            null,
+            null
+          ]
+        },
+        "method": {
+          "name": "full_core",
+          "capability_projection": true,
+          "circulation": true,
+          "successor_guard": false
+        }
+      },
+      "source_artifact_sha256": {
+        "results/mainline_20261112_asymmetric_v2final/priority_1_speed_0.35_drive_shared/full_core/config.json": "5267cf791e047890ec8c2668d4f28bc2320f73634c590764b230dce84a0e6f16",
+        "results/mainline_20261112_asymmetric_v2final/priority_1_speed_0.35_drive_shared/full_core/trace.npz": "84c8f42f0af9c75bf28ff42c9d676be213a3ff1c27a2a570b9899d47445cdee1"
+      }
+    },
+    {
+      "case_id": "priority_1_speed_0.35_drive_weak",
+      "configuration": {
+        "common": {
+          "shape": {
+            "half_length": 0.5,
+            "half_width": 0.3
+          },
+          "drive": {
+            "b_v": 1.0,
+            "b_omega": 1.0,
+            "a_min": -1.8,
+            "a_max": 1.8,
+            "alpha_max": 1.3,
+            "damping_v_bound": 0.3,
+            "damping_omega_bound": 0.3,
+            "damping_v_slope": 0.25,
+            "damping_omega_slope": 0.2
+          },
+          "geometry": {
+            "epsilon_d": 0.001,
+            "epsilon_s": 0.001,
+            "kappa": 100.0,
+            "pair_clearance": 0.0205,
+            "wall_clearance": 0.0205
+          },
+          "braking": {
+            "a_eff": 0.5,
+            "eta": 0.9,
+            "epsilon_h": 0.0001,
+            "k2": 2.0
+          },
+          "parallel": {
+            "angle_activation": 0.10471975511965977,
+            "clearance_activation": 0.15,
+            "k_omega": 2.0
+          },
+          "stopping": {
+            "dt": 0.02,
+            "v_max": 0.6,
+            "v_min": -0.1,
+            "omega_max": 0.6,
+            "omega_max_reverse": 0.5,
+            "k_v": 50.0,
+            "k_omega": 20.0,
+            "a_stop": 0.5,
+            "alpha_stop": 0.5,
+            "gamma_v": 9.0,
+            "gamma_omega": 8.0
+          },
+          "qp": {
+            "control_weights": [
+              1.0,
+              0.3
+            ],
+            "clf_penalty": 0.2,
+            "safety_weight": 100.0,
+            "parallel_weight": 10.0,
+            "slack_quadratic": 10.0,
+            "brake_regularization": 0.001,
+            "feasibility_tolerance": 1e-09
+          },
+          "robustness": {
+            "k2": 2.0,
+            "gain_error": [
+              0.0,
+              0.0
+            ],
+            "drift_error": 0.0,
+            "temporal_lipschitz": 0.0
+          },
+          "pocket_budget": {},
+          "safety_substeps": 10,
+          "nominal": {
+            "speed_gain": 3.0,
+            "heading_gain": 2.5,
+            "omega_gain": 10.0,
+            "circulation_gain": 1.6,
+            "circulation_beta": 0.35,
+            "lane_tracking_gain": 3.0,
+            "goal_position_tolerance": 0.08,
+            "goal_heading_tolerance": 0.08726646259971647
+          },
+          "required_clearance_m": 0.02
+        },
+        "scenario": {
+          "name": "terminal_priority_1_speed_0.35_drive_weak",
+          "world": {
+            "type": "corridor",
+            "x_min": -4.0,
+            "x_max": 4.0,
+            "width": 1.45
+          },
+          "initial_states": [
+            [
+              3.1987014870567827,
+              0.000824843347623586,
+              0.02923778277862111,
+              0.0,
+              0.0
+            ],
+            [
+              -3.40567758927019,
+              -0.14944324993486055,
+              3.8605953487544493,
+              0.0,
+              0.0
+            ]
+          ],
+          "goals": [
+            [
+              3.2,
+              -0.0,
+              0
+            ],
+            [
+              -3.2,
+              0.0,
+              3.141592653589793
+            ]
+          ],
+          "routes": [
+            [],
+            []
+          ],
+          "route_classes": [
+            [
+              "narrow"
+            ],
+            [
+              "narrow"
+            ]
+          ],
+          "route_lanes": {
+            "narrow_offset": 0.3625,
+            "wide_offset": 0.3625,
+            "ramp_m": 2.0,
+            "wide_circulation": false
+          },
+          "waypoint_switch_m": 0.1,
+          "cruise_speed": 0.35,
+          "max_time": 25.0,
+          "priorities": {
+            "mode": "uniform",
+            "value": 1.0
+          },
+          "stagnation_window_s": 5.0,
+          "stagnation_position_span_m": 0.01,
+          "stagnation_goal_progress_m": 0.01,
+          "profile_control_chain": true,
+          "drive_overrides": [
+            null,
+            {
+              "a_min": -1.3,
+              "a_max": 1.3
+            }
+          ]
+        },
+        "method": {
+          "name": "full_core",
+          "capability_projection": true,
+          "circulation": true,
+          "successor_guard": false
+        }
+      },
+      "source_artifact_sha256": {
+        "results/mainline_20261112_asymmetric_v2final/priority_1_speed_0.35_drive_weak/full_core/config.json": "967a6daf105b166299daac0b4ba2290815a6f42a50a184e7bb967a36b54be4c6",
+        "results/mainline_20261112_asymmetric_v2final/priority_1_speed_0.35_drive_weak/full_core/trace.npz": "e16c69a27938e54861fed8fdbbacc7071f526a14e978053182fbb46a3d483925"
+      }
+    },
+    {
+      "case_id": "priority_1_speed_0.6_drive_shared",
+      "configuration": {
+        "common": {
+          "shape": {
+            "half_length": 0.5,
+            "half_width": 0.3
+          },
+          "drive": {
+            "b_v": 1.0,
+            "b_omega": 1.0,
+            "a_min": -1.8,
+            "a_max": 1.8,
+            "alpha_max": 1.3,
+            "damping_v_bound": 0.3,
+            "damping_omega_bound": 0.3,
+            "damping_v_slope": 0.25,
+            "damping_omega_slope": 0.2
+          },
+          "geometry": {
+            "epsilon_d": 0.001,
+            "epsilon_s": 0.001,
+            "kappa": 100.0,
+            "pair_clearance": 0.0205,
+            "wall_clearance": 0.0205
+          },
+          "braking": {
+            "a_eff": 0.5,
+            "eta": 0.9,
+            "epsilon_h": 0.0001,
+            "k2": 2.0
+          },
+          "parallel": {
+            "angle_activation": 0.10471975511965977,
+            "clearance_activation": 0.15,
+            "k_omega": 2.0
+          },
+          "stopping": {
+            "dt": 0.02,
+            "v_max": 0.6,
+            "v_min": -0.1,
+            "omega_max": 0.6,
+            "omega_max_reverse": 0.5,
+            "k_v": 50.0,
+            "k_omega": 20.0,
+            "a_stop": 0.5,
+            "alpha_stop": 0.5,
+            "gamma_v": 9.0,
+            "gamma_omega": 8.0
+          },
+          "qp": {
+            "control_weights": [
+              1.0,
+              0.3
+            ],
+            "clf_penalty": 0.2,
+            "safety_weight": 100.0,
+            "parallel_weight": 10.0,
+            "slack_quadratic": 10.0,
+            "brake_regularization": 0.001,
+            "feasibility_tolerance": 1e-09
+          },
+          "robustness": {
+            "k2": 2.0,
+            "gain_error": [
+              0.0,
+              0.0
+            ],
+            "drift_error": 0.0,
+            "temporal_lipschitz": 0.0
+          },
+          "pocket_budget": {},
+          "safety_substeps": 10,
+          "nominal": {
+            "speed_gain": 3.0,
+            "heading_gain": 2.5,
+            "omega_gain": 10.0,
+            "circulation_gain": 1.6,
+            "circulation_beta": 0.35,
+            "lane_tracking_gain": 3.0,
+            "goal_position_tolerance": 0.08,
+            "goal_heading_tolerance": 0.08726646259971647
+          },
+          "required_clearance_m": 0.02
+        },
+        "scenario": {
+          "name": "terminal_priority_1_speed_0.6_drive_shared",
+          "world": {
+            "type": "corridor",
+            "x_min": -4.0,
+            "x_max": 4.0,
+            "width": 1.45
+          },
+          "initial_states": [
+            [
+              3.1989797096186434,
+              0.0008362931540396901,
+              0.029493702143339063,
+              0.0,
+              0.0
+            ],
+            [
+              -3.4058852021558335,
+              -0.14908825056696048,
+              3.8625887471853204,
+              0.0,
+              0.0
+            ]
+          ],
+          "goals": [
+            [
+              3.2,
+              -0.0,
+              0
+            ],
+            [
+              -3.2,
+              0.0,
+              3.141592653589793
+            ]
+          ],
+          "routes": [
+            [],
+            []
+          ],
+          "route_classes": [
+            [
+              "narrow"
+            ],
+            [
+              "narrow"
+            ]
+          ],
+          "route_lanes": {
+            "narrow_offset": 0.3625,
+            "wide_offset": 0.3625,
+            "ramp_m": 2.0,
+            "wide_circulation": false
+          },
+          "waypoint_switch_m": 0.1,
+          "cruise_speed": 0.35,
+          "max_time": 25.0,
+          "priorities": {
+            "mode": "uniform",
+            "value": 1.0
+          },
+          "stagnation_window_s": 5.0,
+          "stagnation_position_span_m": 0.01,
+          "stagnation_goal_progress_m": 0.01,
+          "profile_control_chain": true,
+          "drive_overrides": [
+            null,
+            null
+          ]
+        },
+        "method": {
+          "name": "full_core",
+          "capability_projection": true,
+          "circulation": true,
+          "successor_guard": false
+        }
+      },
+      "source_artifact_sha256": {
+        "results/mainline_20261112_asymmetric_v2final/priority_1_speed_0.6_drive_shared/full_core/config.json": "096342ff6955518a2cf182c6baf8b61741a6d063c72310eba77125f9075fd935",
+        "results/mainline_20261112_asymmetric_v2final/priority_1_speed_0.6_drive_shared/full_core/trace.npz": "a08e9cd9d4bcbc393d5e6403bdf959d579dc691c1dee08c5e359098ccc2f7b63"
+      }
+    },
+    {
+      "case_id": "priority_1_speed_0.6_drive_weak",
+      "configuration": {
+        "common": {
+          "shape": {
+            "half_length": 0.5,
+            "half_width": 0.3
+          },
+          "drive": {
+            "b_v": 1.0,
+            "b_omega": 1.0,
+            "a_min": -1.8,
+            "a_max": 1.8,
+            "alpha_max": 1.3,
+            "damping_v_bound": 0.3,
+            "damping_omega_bound": 0.3,
+            "damping_v_slope": 0.25,
+            "damping_omega_slope": 0.2
+          },
+          "geometry": {
+            "epsilon_d": 0.001,
+            "epsilon_s": 0.001,
+            "kappa": 100.0,
+            "pair_clearance": 0.0205,
+            "wall_clearance": 0.0205
+          },
+          "braking": {
+            "a_eff": 0.5,
+            "eta": 0.9,
+            "epsilon_h": 0.0001,
+            "k2": 2.0
+          },
+          "parallel": {
+            "angle_activation": 0.10471975511965977,
+            "clearance_activation": 0.15,
+            "k_omega": 2.0
+          },
+          "stopping": {
+            "dt": 0.02,
+            "v_max": 0.6,
+            "v_min": -0.1,
+            "omega_max": 0.6,
+            "omega_max_reverse": 0.5,
+            "k_v": 50.0,
+            "k_omega": 20.0,
+            "a_stop": 0.5,
+            "alpha_stop": 0.5,
+            "gamma_v": 9.0,
+            "gamma_omega": 8.0
+          },
+          "qp": {
+            "control_weights": [
+              1.0,
+              0.3
+            ],
+            "clf_penalty": 0.2,
+            "safety_weight": 100.0,
+            "parallel_weight": 10.0,
+            "slack_quadratic": 10.0,
+            "brake_regularization": 0.001,
+            "feasibility_tolerance": 1e-09
+          },
+          "robustness": {
+            "k2": 2.0,
+            "gain_error": [
+              0.0,
+              0.0
+            ],
+            "drift_error": 0.0,
+            "temporal_lipschitz": 0.0
+          },
+          "pocket_budget": {},
+          "safety_substeps": 10,
+          "nominal": {
+            "speed_gain": 3.0,
+            "heading_gain": 2.5,
+            "omega_gain": 10.0,
+            "circulation_gain": 1.6,
+            "circulation_beta": 0.35,
+            "lane_tracking_gain": 3.0,
+            "goal_position_tolerance": 0.08,
+            "goal_heading_tolerance": 0.08726646259971647
+          },
+          "required_clearance_m": 0.02
+        },
+        "scenario": {
+          "name": "terminal_priority_1_speed_0.6_drive_weak",
+          "world": {
+            "type": "corridor",
+            "x_min": -4.0,
+            "x_max": 4.0,
+            "width": 1.45
+          },
+          "initial_states": [
+            [
+              3.1989797096186448,
+              0.0008362931540401887,
+              0.029493702143337883,
+              0.0,
+              0.0
+            ],
+            [
+              -3.4058852021558295,
+              -0.14908825056696737,
+              3.8625887471852813,
+              0.0,
+              0.0
+            ]
+          ],
+          "goals": [
+            [
+              3.2,
+              -0.0,
+              0
+            ],
+            [
+              -3.2,
+              0.0,
+              3.141592653589793
+            ]
+          ],
+          "routes": [
+            [],
+            []
+          ],
+          "route_classes": [
+            [
+              "narrow"
+            ],
+            [
+              "narrow"
+            ]
+          ],
+          "route_lanes": {
+            "narrow_offset": 0.3625,
+            "wide_offset": 0.3625,
+            "ramp_m": 2.0,
+            "wide_circulation": false
+          },
+          "waypoint_switch_m": 0.1,
+          "cruise_speed": 0.35,
+          "max_time": 25.0,
+          "priorities": {
+            "mode": "uniform",
+            "value": 1.0
+          },
+          "stagnation_window_s": 5.0,
+          "stagnation_position_span_m": 0.01,
+          "stagnation_goal_progress_m": 0.01,
+          "profile_control_chain": true,
+          "drive_overrides": [
+            null,
+            {
+              "a_min": -1.3,
+              "a_max": 1.3
+            }
+          ]
+        },
+        "method": {
+          "name": "full_core",
+          "capability_projection": true,
+          "circulation": true,
+          "successor_guard": false
+        }
+      },
+      "source_artifact_sha256": {
+        "results/mainline_20261112_asymmetric_v2final/priority_1_speed_0.6_drive_weak/full_core/config.json": "6177d4db4636d842b080c71eaf9b5a294e6b197bbc05b3f4256f496d3e4e9c06",
+        "results/mainline_20261112_asymmetric_v2final/priority_1_speed_0.6_drive_weak/full_core/trace.npz": "32e228fd0334dba08b5f7c6dd8800634388df38c3fa804d5481f687395cd86c0"
+      }
+    }
+  ]
+}

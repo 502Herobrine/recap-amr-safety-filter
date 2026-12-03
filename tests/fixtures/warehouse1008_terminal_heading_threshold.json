@@ -1,0 +1,62 @@
+{
+  "source": "warehouse_random_n04/seed_1008 local_static batch_v1 duration regression",
+  "trace_sha256": "2b7f656e675d218b96d400f20acac83352b5bd35fed5960cc4811de5c0e975a2",
+  "goal": [
+    -4.4,
+    6.8,
+    1.5707963267948966
+  ],
+  "nominal": {
+    "speed_gain": 3.0,
+    "heading_gain": 2.5,
+    "omega_gain": 10.0,
+    "circulation_gain": 1.6,
+    "circulation_beta": 0.35,
+    "lane_tracking_gain": 3.0,
+    "goal_position_tolerance": 0.08,
+    "goal_heading_tolerance": 0.08726646259971647
+  },
+  "stopping": {
+    "dt": 0.02,
+    "v_max": 0.6,
+    "v_min": -0.1,
+    "omega_max": 0.6,
+    "omega_max_reverse": 0.5,
+    "k_v": 50.0,
+    "k_omega": 20.0,
+    "a_stop": 0.5,
+    "alpha_stop": 0.5,
+    "gamma_v": 9.0,
+    "gamma_omega": 8.0
+  },
+  "epochs": [
+    {
+      "epoch": 3466,
+      "state": [
+        -4.4529484129397,
+        6.8317828204382245,
+        1.0471458725005665,
+        0.0014017896100431517,
+        -0.5988725537129858
+      ],
+      "old_actual_raw_control": [
+        0.009456951740606815,
+        -0.1250661591135324
+      ]
+    },
+    {
+      "epoch": 3566,
+      "state": [
+        -4.440908352159545,
+        6.840512848850505,
+        0.6131350326242859,
+        0.00046925849632587733,
+        0.5790285291067805
+      ],
+      "old_actual_raw_control": [
+        -0.0012904608708760455,
+        0.3200916674099197
+      ]
+    }
+  ]
+}

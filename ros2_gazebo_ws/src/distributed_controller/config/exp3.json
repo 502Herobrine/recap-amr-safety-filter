@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "common": {
+    "shape": {
+      "half_length": 0.5,
+      "half_width": 0.3
+    },
+    "drive": {},
+    "geometry": {
+      "epsilon_d": 0.001,
+      "epsilon_s": 0.001,
+      "kappa": 100.0,
+      "pair_clearance": 0.0205,
+      "wall_clearance": 0.0205
+    },
+    "braking": {
+      "a_eff": 0.5,
+      "eta": 0.9,
+      "epsilon_h": 0.0001,
+      "k2": 2.0
+    },
+    "parallel": {
+      "angle_activation": 0.10471975511965977,
+      "clearance_activation": 0.15,
+      "k_omega": 2.0
+    },
+    "stopping": {
+      "dt": 0.02,
+      "v_max": 0.6,
+      "v_min": -0.1,
+      "omega_max": 0.6,
+      "omega_max_reverse": 0.5,
+      "k_v": 50.0,
+      "k_omega": 20.0,
+      "a_stop": 0.5,
+      "alpha_stop": 0.5,
+      "gamma_v": 9.0,
+      "gamma_omega": 8.0
+    },
+    "qp": {
+      "control_weights": [
+        1.0,
+        0.3
+      ],
+      "clf_penalty": 0.2
+    },
+    "robustness": {
+      "k2": 2.0,
+      "gain_error": [
+        0.0,
+        0.0
+      ],
+      "drift_error": 0.0,
+      "temporal_lipschitz": 0.0
+    },
+    "pocket_budget": {},
+    "safety_substeps": 10,
+    "nominal": {
+      "speed_gain": 3.0,
+      "heading_gain": 2.5,
+      "omega_gain": 10.0,
+      "circulation_gain": 1.6,
+      "circulation_beta": 0.35,
+      "goal_position_tolerance": 0.08,
+      "goal_heading_tolerance": 0.08726646259971647
+    }
+  },
+  "scenario": {
+    "description": "8 m single lane with a finite passing pocket; low-priority vehicle reverses without turning around",
+    "world": {
+      "x_min": -4.0,
+      "x_max": 4.0,
+      "width": 1.0,
+      "pocket_x_min": -3.2,
+      "pocket_x_max": 0.8,
+      "pocket_top": 1.3
+    },
+    "initial_states": [
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        2.8,
+        0.0,
+        3.141592653589793,
+        0.0,
+        0.0
+      ]
+    ],
+    "goals": [
+      [
+        3.2,
+        0.0,
+        0.0
+      ],
+      [
+        -3.2,
+        0.0,
+        3.141592653589793
+      ]
+    ],
+    "pocket_pose": [
+      -2.0,
+      0.8,
+      0.0
+    ],
+    "pass_envelope_top": 0.35,
+    "clear_distance": 1.1,
+    "cruise_speed": 0.35,
+    "max_time": 140.0,
+    "circulation": false,
+    "name": "exp3"
+  },
+  "runtime": {
+    "max_observation_age_s": 0.1,
+    "stop_tolerance": 0.001
+  },
+  "observation": {
+    "position_error_m": 0.0,
+    "yaw_error_rad": 0.0,
+    "bias_y_m": 0.0,
+    "delay_s": 0.0
+  },
+  "plant": {
+    "motor_time_constant": 0.02,
+    "execution_delay": 0.0
+  }
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.vscode/
+.DS_Store
+build/
+dist/
+results/
+ros2_gazebo_ws/build/
+ros2_gazebo_ws/install/
+ros2_gazebo_ws/log/
+data/counterexamples.json

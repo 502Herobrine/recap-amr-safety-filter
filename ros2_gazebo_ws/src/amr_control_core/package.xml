@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>amr_control_core</name>
+  <version>0.1.0</version>
+  <description>Native binary64 geometry, sampled safety contracts, responsibility allocation and controllers for rectangular AMRs.</description>
+  <maintainer email="maintainers@example.com">Safe Multi AMR contributors</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>nlohmann_json</depend>
+  <build_depend>boost</build_depend>
+  <build_depend>python3</build_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

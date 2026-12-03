@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "description": "Fixed-grid local probes, grids fixed before any run and every point reported. Lemma 3: Full versus Ablation-5 stopping from the pocket trigger boundary (aligned worst-case and centered placements) with slowest, midpoint and fastest admissible policies on both channels. Lemma 2: static first-level membership of the C1 braking map versus linear k1*h maps against exact sampled straight stops under four deceleration models, and a closed-loop straight approach to a parked robot for Full and Ablation-2, guarded and unguarded.",
+  "common_from": "configs/stage1.json",
+  "stopping": {
+    "methods": ["full", "ablation5"],
+    "speeds": [-0.1, -0.05, -0.02],
+    "omegas": [0.0, 0.05, 0.15],
+    "placements": ["aligned", "centered"],
+    "policies": ["slowest", "midpoint", "fastest"],
+    "horizon_s": 20.0
+  },
+  "barrier_map": {"h_max": 0.6, "h_step": 0.0025, "v_step": 0.01, "linear_k1": [1, 2, 5, 10, 20]},
+  "barrier_loop": {
+    "methods": ["full", "ablation2", "full_unguarded", "ablation2_unguarded"],
+    "world": {"x_min": -4.0, "x_max": 4.0, "width": 1.6},
+    "gaps": [0.05, 0.1, 0.2, 0.4, 0.8],
+    "speeds": [0.1, 0.3, 0.6],
+    "reference_speed": 0.6,
+    "priorities": {"mode": "uniform", "value": 0.5},
+    "horizon_s": 8.0,
+    "near_gap_m": 0.03
+  },
+  "method_record": "configs/history/fleet_methods_20261120.json"
+}

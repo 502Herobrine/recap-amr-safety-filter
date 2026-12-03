@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rectangular_amr">
+  <xacro:arg name="robot_name" default="amr_0"/>
+  <xacro:arg name="motor_time_constant" default="0.02"/>
+  <xacro:arg name="execution_delay" default="0.0"/>
+  <xacro:arg name="trace_directory" default=""/>
+  <xacro:arg name="robot_id" default="0"/>
+  <xacro:arg name="fleet_count" default="2"/>
+  <xacro:arg name="synchronous_control" default="false"/>
+  <xacro:arg name="clock_mode" default="source_deadline"/>
+  <xacro:arg name="diagnostic_execution" default="false"/>
+  <xacro:arg name="calibration_only" default="false"/>
+  <xacro:arg name="plant_model_version" default="0"/>
+  <xacro:arg name="calibration_session_id" default=""/>
+  <xacro:arg name="calibration_profile_id" default=""/>
+  <xacro:arg name="calibration_active_robot" default="-1"/>
+  <xacro:arg name="calibration_axis" default="-1"/>
+  <xacro:arg name="calibration_pulse" default="0.0"/>
+  <xacro:arg name="calibration_kind" default="1"/>
+  <xacro:arg name="calibration_transition" default="0"/>
+  <link name="base_link">
+    <inertial><mass value="48"/><inertia ixx="1.8" ixy="0" ixz="0" iyy="4.36" iyz="0" izz="5.44"/></inertial>
+    <visual><geometry><box size="1.0 0.6 0.3"/></geometry><material name="blue"><color rgba="0.1 0.35 0.8 1"/></material></visual>
+    <collision><geometry><box size="1.0 0.6 0.3"/></geometry></collision>
+  </link>
+  <xacro:macro name="wheel" params="side y">
+    <link name="${side}_wheel">
+      <inertial><mass value="1"/><inertia ixx="0.003733" ixy="0" ixz="0" iyy="0.0072" iyz="0" izz="0.003733"/></inertial>
+      <visual><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.12" length="0.04"/></geometry></visual>
+      <collision><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.12" length="0.04"/></geometry></collision>
+    </link>
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/><child link="${side}_wheel"/>
+      <origin xyz="0 ${y} -0.13"/><axis xyz="0 1 0"/>
+      <limit effort="20" velocity="20"/><dynamics damping="0.001" friction="0"/>
+    </joint>
+    <gazebo reference="${side}_wheel"><mu1>1.0</mu1><mu2>1.0</mu2><kp>1000000</kp><kd>100</kd><minDepth>0.001</minDepth></gazebo>
+  </xacro:macro>
+  <xacro:wheel side="left" y="0.24"/><xacro:wheel side="right" y="-0.24"/>
+  <xacro:macro name="caster" params="name x">
+    <link name="${name}">
+      <inertial><mass value="0.1"/><inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/></inertial>
+      <visual><geometry><sphere radius="0.05"/></geometry></visual>
+      <collision><geometry><sphere radius="0.05"/></geometry></collision>
+    </link>
+    <joint name="${name}_joint" type="fixed"><parent link="base_link"/><child link="${name}"/><origin xyz="${x} 0 -0.2"/></joint>
+    <gazebo reference="${name}"><mu1>0.001</mu1><mu2>0.001</mu2><kp>1000000</kp><kd>100</kd></gazebo>
+  </xacro:macro>
+  <xacro:caster name="front_caster" x="0.38"/><xacro:caster name="rear_caster" x="-0.38"/>
+  <gazebo reference="base_link"><material>Gazebo/Blue</material></gazebo>
+  <gazebo>
+    <plugin name="net_drive" filename="libamr_net_drive.so">
+      <ros><namespace>/$(arg robot_name)</namespace></ros>
+      <motor_time_constant>$(arg motor_time_constant)</motor_time_constant>
+      <execution_delay>$(arg execution_delay)</execution_delay>
+      <trace_directory>$(arg trace_directory)</trace_directory>
+      <robot_id>$(arg robot_id)</robot_id>
+      <fleet_count>$(arg fleet_count)</fleet_count>
+      <synchronous_control>$(arg synchronous_control)</synchronous_control>
+      <clock_mode>$(arg clock_mode)</clock_mode>
+      <xacro:if value="$(arg diagnostic_execution)">
+        <diagnostic_execution>true</diagnostic_execution>
+      </xacro:if>
+      <calibration_only>$(arg calibration_only)</calibration_only>
+      <plant_model_version>$(arg plant_model_version)</plant_model_version>
+      <calibration_session_id>$(arg calibration_session_id)</calibration_session_id>
+      <calibration_profile_id>$(arg calibration_profile_id)</calibration_profile_id>
+      <calibration_active_robot>$(arg calibration_active_robot)</calibration_active_robot>
+      <calibration_axis>$(arg calibration_axis)</calibration_axis>
+      <calibration_pulse>$(arg calibration_pulse)</calibration_pulse>
+      <xacro:if value="${int('$(arg calibration_kind)') == 2}">
+        <calibration_kind>2</calibration_kind>
+        <calibration_transition>$(arg calibration_transition)</calibration_transition>
+      </xacro:if>
+      <wheel_radius>0.12</wheel_radius>
+      <wheel_separation>0.48</wheel_separation>
+      <command_timeout>0.12</command_timeout>
+    </plugin>
+  </gazebo>
+</robot>

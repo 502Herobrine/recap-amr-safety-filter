@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "common": {
+    "shape": {
+      "half_length": 0.5,
+      "half_width": 0.3
+    },
+    "drive": {},
+    "geometry": {
+      "epsilon_d": 0.001,
+      "epsilon_s": 0.001,
+      "kappa": 100.0,
+      "pair_clearance": 0.0205,
+      "wall_clearance": 0.0205
+    },
+    "braking": {
+      "a_eff": 0.5,
+      "eta": 0.9,
+      "epsilon_h": 0.0001,
+      "k2": 2.0
+    },
+    "parallel": {
+      "angle_activation": 0.10471975511965977,
+      "clearance_activation": 0.15,
+      "k_omega": 2.0
+    },
+    "stopping": {
+      "dt": 0.02,
+      "v_max": 0.6,
+      "v_min": -0.1,
+      "omega_max": 0.6,
+      "omega_max_reverse": 0.5,
+      "k_v": 50.0,
+      "k_omega": 20.0,
+      "a_stop": 0.5,
+      "alpha_stop": 0.5,
+      "gamma_v": 9.0,
+      "gamma_omega": 8.0
+    },
+    "qp": {
+      "control_weights": [
+        1.0,
+        0.3
+      ],
+      "clf_penalty": 0.2
+    },
+    "robustness": {
+      "k2": 2.0,
+      "gain_error": [
+        0.0,
+        0.0
+      ],
+      "drift_error": 0.0,
+      "temporal_lipschitz": 0.0
+    },
+    "pocket_budget": {
+      "position_tolerance": 0.33,
+      "heading_tolerance": 0.16
+    },
+    "safety_substeps": 10,
+    "nominal": {
+      "speed_gain": 3.0,
+      "heading_gain": 2.5,
+      "omega_gain": 10.0,
+      "circulation_gain": 1.6,
+      "circulation_beta": 0.35,
+      "goal_position_tolerance": 0.08,
+      "goal_heading_tolerance": 0.08726646259971647
+    }
+  },
+  "scenario": {
+    "description": "Two calibrated pocket slots; rear-first retreat and front-first release",
+    "world": {
+      "x_min": -5.0,
+      "x_max": 4.4,
+      "width": 1.0,
+      "pocket_x_min": -4.3,
+      "pocket_x_max": 0.8,
+      "pocket_top": 2.0
+    },
+    "initial_states": [
+      [
+        0.9,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        3.4,
+        0.0,
+        3.141592653589793,
+        0.0,
+        0.0
+      ],
+      [
+        -0.8,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "goals": [
+      [
+        3.5,
+        0.0,
+        0.0
+      ],
+      [
+        -4.2,
+        0.0,
+        3.141592653589793
+      ],
+      [
+        1.9,
+        0.0,
+        0.0
+      ]
+    ],
+    "pass_envelope_top": 0.35,
+    "cruise_speed": 0.35,
+    "max_time": 260.0,
+    "circulation": false,
+    "name": "exp3_cascade",
+    "passer": 1,
+    "priority_ranks": [
+      1,
+      0,
+      2
+    ],
+    "conflict_distance": 4.0,
+    "path_speed": 0.15,
+    "yielders": [
+      {
+        "robot": 0,
+        "pocket_pose": [
+          -1.3,
+          1.2,
+          0.0
+        ],
+        "clear_distance": 1.1
+      },
+      {
+        "robot": 2,
+        "pocket_pose": [
+          -3.3,
+          1.2,
+          0.0
+        ],
+        "clear_distance": 0.55
+      }
+    ]
+  },
+  "runtime": {
+    "max_observation_age_s": 0.1,
+    "stop_tolerance": 0.001
+  },
+  "observation": {
+    "position_error_m": 0.0,
+    "yaw_error_rad": 0.0,
+    "bias_y_m": 0.0,
+    "delay_s": 0.0
+  },
+  "plant": {
+    "motor_time_constant": 0.02,
+    "execution_delay": 0.0
+  },
+  "calibration": {
+    "identification_sha256": "7e730077e92647eb1714eb00b309f0cc12837f8670311325625020e9e7b7ff7b",
+    "identification_path": "docs/stage3/validation/physical_identification.json",
+    "envelope": {
+      "position_m": 0.03,
+      "yaw_rad": 0.026179938779914945,
+      "rest_quantization": 0.001,
+      "model_acceleration_error": [
+        2.3,
+        2.1
+      ],
+      "acceleration": [
+        2.3,
+        1.7
+      ],
+      "velocity": [
+        0.5,
+        0.2
+      ],
+      "model_velocity_error_20ms": [
+        0.046,
+        0.032
+      ],
+      "slip_m_s": 0.0004,
+      "source_to_execution_age_s": 0.16,
+      "stop_overrun": [
+        0.005,
+        0.001
+      ]
+    },
+    "stopping_budget": {
+      "lemma3_ideal": [
+        0.030131805263425293,
+        0.06627861150819157
+      ],
+      "observation": [
+        0.03,
+        0.026179938779914945
+      ],
+      "latency_remainder": [
+        0.0456,
+        0.04592
+      ],
+      "quantized_trigger_rates": [
+        0.101,
+        0.151
+      ],
+      "braking_start_rate_bounds": [
+        0.469,
+        0.2
+      ],
+      "quantization_and_latency_stop_remainder": [
+        0.20996099999999995,
+        0.0175
+      ],
+      "physical_acceleration_bound": [
+        2.3,
+        1.7
+      ],
+      "physical_overrun_reserve": [
+        0.005,
+        0.001
+      ],
+      "required_tolerances": [
+        0.32069280526342525,
+        0.15687855028810652
+      ],
+      "configured_tolerances": [
+        0.33,
+        0.16
+      ],
+      "fits_configured_budget": true
+    }
+  },
+  "validation": {
+    "outcome": "mission_complete",
+    "cascade": true
+  }
+}

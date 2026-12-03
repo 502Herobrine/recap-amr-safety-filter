@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "git_revision": "冻结提交",
+  "clock_mode": "lockstep",
+  "controller_wall_timeout_s": 30,
+  "task_horizon_s": 90,
+  "required_clearance_m": 0.02,
+  "base_configs": {
+    "full": "configs/stage_c_native_full.json",
+    "poly": "configs/stage_c_native_poly.json",
+    "dmpc": "configs/stage_c_native_dmpc.json",
+    "poly_robust": "configs/stage_c_native_poly_robust.json"
+  },
+  "development_seeds": [
+    8431,
+    8433,
+    8437
+  ],
+  "sampling": {
+    "width_m": [
+      1.38,
+      2.4
+    ],
+    "initial_pose_offset_low": [
+      -0.04,
+      -0.008,
+      -0.008726646259971648
+    ],
+    "initial_pose_offset_high": [
+      0.04,
+      0.008,
+      0.008726646259971648
+    ],
+    "start_abs_x_m": 3.0,
+    "goal_abs_x_m": [
+      3.16,
+      3.24
+    ],
+    "nearwall_initial_lateral_offset_m": [
+      -0.004,
+      0.004
+    ]
+  },
+  "profiles": {
+    "narrow": {
+      "position_error_m": 0.001,
+      "yaw_error_rad": 0.005,
+      "direction": "symmetric",
+      "start_after_s": 0.0
+    },
+    "nearwall_main": {
+      "position_error_m": 0.001,
+      "yaw_error_rad": 0.005,
+      "direction": "toward_nearest_wall",
+      "start_after_s": 3.0
+    },
+    "nearwall_over": {
+      "position_error_m": 0.03,
+      "yaw_error_rad": 0.02617993877991494,
+      "direction": "toward_nearest_wall",
+      "start_after_s": 3.0
+    }
+  },
+  "speed_tube_v": 0.03000001,
+  "speed_tube_w": 0.02,
+  "rest_jitter": {
+    "delta_v_mps": 1e-08,
+    "delta_w_radps": 1e-06,
+    "samples": 102,
+    "source_runs": 51,
+    "statistic": "results/supervisor/20261124-stagec-e1prep/r2/rest_jitter.json",
+    "approval_date": "2026-11-24"
+  },
+  "physics_update_rate_hz": 0,
+  "freeze": {
+    "version": "v4",
+    "previous_failed_batch": {
+      "version": "v1",
+      "freeze_commit": "999ad46",
+      "directory": "results/stage_d/e1_confirm"
+    },
+    "previous_failed_batches": [
+      {
+        "version": "v1",
+        "freeze_commit": "999ad46",
+        "directory": "results/stage_d/e1_confirm"
+      },
+      {
+        "version": "v2",
+        "freeze_commit": "fd7fa06",
+        "directory": "results/stage_d/e1_confirm_v2"
+      },
+      {
+        "version": "v3",
+        "freeze_commit": "9207af4",
+        "directory": "results/stage_d/e1_confirm_v3"
+      }
+    ],
+    "date": "2026-11-26",
+    "authority": "主控受用户全权委托；decisions第22、23、30、31条",
+    "sample_plan": "B"
+  },
+  "confirmation_seeds": {
+    "generation": "consecutive_integers",
+    "narrow_first": 910000,
+    "nearwall_first": 920000,
+    "nearwall_pairing": "shared_prefix",
+    "method_pairing": "shared_prefix"
+  },
+  "methods": {
+    "full": {
+      "role": "primary_comparison",
+      "n_by_profile": {
+        "narrow": 299,
+        "nearwall_main": 299,
+        "nearwall_over": 60
+      }
+    },
+    "poly": {
+      "role": "primary_comparison",
+      "n_by_profile": {
+        "narrow": 299,
+        "nearwall_main": 299,
+        "nearwall_over": 60
+      }
+    },
+    "dmpc": {
+      "role": "primary_comparison",
+      "n_by_profile": {
+        "narrow": 299,
+        "nearwall_main": 299,
+        "nearwall_over": 60
+      }
+    },
+    "poly_robust": {
+      "role": "descriptive",
+      "n_by_profile": {
+        "narrow": 60,
+        "nearwall_main": 60,
+        "nearwall_over": 60
+      }
+    }
+  },
+  "seed_manifest": {
+    "path": "configs/stage_c_e1_seeds.json",
+    "digest_file": "configs/stage_c_e1_seeds.sha256",
+    "digest_algorithm": "SHA-256"
+  },
+  "noninferiority": {
+    "task_time_difference_s": 2.0,
+    "completion_rate_difference": -0.05,
+    "safety_failure_rate_difference": 0.01
+  },
+  "statistics": {
+    "primary_profiles": [
+      "narrow",
+      "nearwall_main"
+    ],
+    "primary_events": [
+      "safety_failure",
+      "tier2_event"
+    ],
+    "primary_one_sided_alpha": 0.05,
+    "simultaneous_primary_alpha": 0.0125,
+    "holm_family_alpha": 0.05,
+    "holm_hypotheses": 16,
+    "holm_endpoints": [
+      "true_safety_difference",
+      "certified_completion_difference",
+      "zero_tier2_completion_difference",
+      "certified_task_loss_capped90s"
+    ],
+    "holm_baselines": [
+      "poly",
+      "dmpc"
+    ],
+    "planning_alpha": 0.003125,
+    "planning_power": 0.9,
+    "paired_seed_bootstrap_repetitions": 20000,
+    "timing_family_endpoint": "full_online_chain_p99",
+    "timing_family_hypotheses": 2,
+    "robust_poly_scope": "descriptive_only"
+  },
+  "execution": {
+    "results": {
+      "slots": 3,
+      "profiles": [
+        "narrow",
+        "nearwall_main",
+        "nearwall_over"
+      ],
+      "total_tasks": 2154,
+      "output_directory": "results/stage_d/e1_confirm_v4/results",
+      "layout": [
+        {
+          "slot": 0,
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "controller": [
+            0
+          ],
+          "observer": [
+            1
+          ],
+          "other": [
+            2,
+            3
+          ]
+        },
+        {
+          "slot": 1,
+          "cpus": [
+            4,
+            5,
+            6
+          ],
+          "controller": [
+            4
+          ],
+          "observer": [
+            5
+          ],
+          "other": [
+            6
+          ]
+        },
+        {
+          "slot": 2,
+          "cpus": [
+            7,
+            8,
+            9
+          ],
+          "controller": [
+            7
+          ],
+          "observer": [
+            8
+          ],
+          "other": [
+            9
+          ]
+        }
+      ]
+    },
+    "timing": {
+      "slots": 1,
+      "profiles": [
+        "narrow",
+        "nearwall_main"
+      ],
+      "seeds_per_method_profile": 30,
+      "total_tasks": 240,
+      "output_directory": "results/stage_d/e1_confirm_v4/timing",
+      "layout": [
+        {
+          "slot": 0,
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "controller": [
+            0,
+            1
+          ],
+          "observer": [
+            2,
+            3
+          ],
+          "other": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    "execution_validity": "actual_lockstep_wall_timeouts == 0 before physical endpoint",
+    "invalid_retry": {
+      "maximum_retries": 1,
+      "slots": 1,
+      "layout": [
+        {
+          "slot": 0,
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "controller": [
+            0,
+            1
+          ],
+          "observer": [
+            2,
+            3
+          ],
+          "other": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    "fault_endpoint": "physical inclusive; requests and metadata strictly before first fault"
+  },
+  "platform": {
+    "cpu": "AMD Ryzen 5 5600X",
+    "logical_cpus": 10,
+    "memory_gib": 11.682823181152344,
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "ros": "Humble",
+    "gazebo": "11.10.2",
+    "ode": "0.16.2",
+    "compiler": "GCC 11.4.0",
+    "build_type": "Release",
+    "physics_step_s": 0.001,
+    "control_period_s": 0.02,
+    "execution_memory_max_mib": 1536,
+    "offline_memory_max_mib": 2560,
+    "memory_swap_max_mib": 0
+  }
+}

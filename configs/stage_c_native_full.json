@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "common": {
+    "shape": {
+      "half_length": 0.5,
+      "half_width": 0.3
+    },
+    "drive": {
+      "residual_v_bound": 1.1,
+      "residual_omega_bound": 0.8
+    },
+    "geometry": {
+      "epsilon_d": 0.001,
+      "epsilon_s": 0.001,
+      "kappa": 100.0,
+      "pair_clearance": 0.02845094582293898,
+      "wall_clearance": 0.02447547291146949
+    },
+    "braking": {
+      "a_eff": 0.5,
+      "eta": 0.9,
+      "epsilon_h": 0.0001,
+      "k2": 4.0
+    },
+    "parallel": {
+      "angle_activation": 0.10471975511965977,
+      "clearance_activation": 0.15,
+      "k_omega": 2.0
+    },
+    "stopping": {
+      "dt": 0.02,
+      "v_max": 0.6,
+      "v_min": -0.1,
+      "omega_max": 0.6,
+      "omega_max_reverse": 0.5,
+      "k_v": 50.0,
+      "k_omega": 20.0,
+      "a_stop": 0.5,
+      "alpha_stop": 0.5,
+      "gamma_v": 9.0,
+      "gamma_omega": 8.0
+    },
+    "qp": {
+      "control_weights": [
+        1.0,
+        0.3
+      ],
+      "clf_penalty": 0.2
+    },
+    "robustness": {
+      "k2": 4.0,
+      "gain_error": [
+        0.0,
+        0.0
+      ],
+      "drift_error": 0.0,
+      "temporal_lipschitz": 0.0
+    },
+    "pocket_budget": {},
+    "safety_substeps": 10,
+    "nominal": {
+      "speed_gain": 3.0,
+      "heading_gain": 2.5,
+      "omega_gain": 10.0,
+      "circulation_gain": 1.6,
+      "circulation_beta": 0.35,
+      "goal_position_tolerance": 0.08,
+      "goal_heading_tolerance": 0.08726646259971647
+    },
+    "clearance_budget": {
+      "delta_req_m": 0.02,
+      "delta_num_wall_m": 0.0005,
+      "delta_num_pair_m": 0.0005,
+      "rho_m": 0.003975472911469489
+    },
+    "required_clearance_m": 0.02
+  },
+  "scenario": {
+    "description": "1.38 m frontier; right-hand lanes; physical rest start",
+    "world": {
+      "x_min": -4.0,
+      "x_max": 4.0,
+      "width": 1.38
+    },
+    "initial_states": [
+      [
+        -3,
+        -0.345,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0.345,
+        3.141592653589793,
+        0,
+        0
+      ]
+    ],
+    "goals": [
+      [
+        3.2,
+        -0.345,
+        0
+      ],
+      [
+        -3.2,
+        0.345,
+        3.141592653589793
+      ]
+    ],
+    "cruise_speed": 0.35,
+    "passing_lane_offset": 0.38,
+    "max_time": 90.0,
+    "circulation": true,
+    "name": "exp1"
+  },
+  "runtime": {
+    "max_observation_age_s": 0.1,
+    "stop_tolerance": 0.001,
+    "implementation": "cpp",
+    "execution_protocol": "synchronous",
+    "fleet_owner": true,
+    "diagnostic_execution": true,
+    "main_actuator_metadata": true,
+    "dispatch_delay_s": 0.0,
+    "robust_control": {
+      "speed_tube_v": 0.03000001,
+      "speed_tube_w": 0.02,
+      "reserve_residual_in_raw_authority": false,
+      "angular_slew_limit_radps2": 0.3,
+      "linear_slew_limit_mps2": 0.3
+    },
+    "clock_mode": "lockstep",
+    "physics_update_rate_hz": 0
+  },
+  "observation": {
+    "position_error_m": 0.001,
+    "yaw_error_rad": 0.005,
+    "bias_y_m": 0.0,
+    "delay_s": 0.0,
+    "noise_mode": "source_epoch_v1",
+    "source_clock_origin_ns": 0,
+    "seed": 8431,
+    "pose_delay_s": 0.0
+  },
+  "plant": {
+    "motor_time_constant": 0.02,
+    "execution_delay": 0.0,
+    "plant_model_version": 1
+  },
+  "method": {
+    "name": "full_local_static_core",
+    "capability_projection": true,
+    "circulation": true,
+    "static_capability_domain": true,
+    "corner_wall_cbf": true,
+    "keep_separation_branch": true,
+    "prefer_sat": true,
+    "wall_state_assertions_in_qp": false,
+    "terminal_capture": true,
+    "terminal_recovery": true,
+    "terminal_drift_share": false,
+    "sampled_separation": true,
+    "terminal_feasible_braking": true,
+    "static_frozen_axis_recovery": true,
+    "pair_frozen_axis_recovery": true,
+    "pair_braking_continuation": true,
+    "terminal_finite_inward_stop_target": true,
+    "terminal_reference_stop_release": true,
+    "exact_hold_responsibility": true,
+    "static_distance": {
+      "range_m": 2.5
+    },
+    "sampled_wall_braking": true,
+    "preserve_straight_lane_separation": true,
+    "slew_aware_capture": true
+  },
+  "diagnostic": {
+    "method_alias": "full"
+  },
+  "experiment": {
+    "schema_version": 1,
+    "scope": "Exp1_gazebo_bounded_disturbance_v1",
+    "seed": 8431,
+    "phase": "development",
+    "disturbance_bounds": [
+      1.1,
+      0.8
+    ],
+    "disturbance_units": [
+      "m/s²",
+      "rad/s²"
+    ]
+  }
+}

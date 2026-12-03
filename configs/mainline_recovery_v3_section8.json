@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "description": "Section-8 mainline v2 repair factor study: single-factor and combined-factor (2x2x2) evaluation of static_capability_domain, corner_wall_cbf, and keep_separation_branch on the frozen v2 development grids, plus out-of-sample confirmation grid parameters.",
+  "common_from": "configs/stage1.json",
+  "common_overrides": {
+    "stopping": {
+      "gamma_v": 9.0,
+      "gamma_omega": 8.0
+    },
+    "braking": {
+      "a_eff": 0.5
+    },
+    "geometry": {
+      "epsilon_s": 0.001,
+      "pair_clearance": 0.0205,
+      "wall_clearance": 0.0205
+    }
+  },
+  "methods": [
+    "full_core",
+    "full_cap_core",
+    "full_wall_core",
+    "full_sep_core",
+    "full_cap_wall_core",
+    "full_cap_sep_core",
+    "full_wall_sep_core",
+    "full_v3_core"
+  ],
+  "widths_m": [
+    1.3,
+    1.45,
+    1.6,
+    2.0,
+    2.5,
+    3.0
+  ],
+  "heading_errors_deg": [
+    0.0,
+    25.0
+  ],
+  "cruise_speed_mps": 0.35,
+  "horizon_s": 90.0,
+  "wall_probe": {
+    "clearances_m": [
+      0.025,
+      0.04,
+      0.08
+    ],
+    "angular_rates_radps": [
+      0.0,
+      0.15
+    ],
+    "horizon_s": 12.0,
+    "peer_circulation": false
+  },
+  "asymmetric_probe": {
+    "priorities": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "initial_speeds_mps": [
+      0.35,
+      0.6
+    ],
+    "width_m": 1.45,
+    "second_drive_overrides": {
+      "shared": null,
+      "weak": {
+        "a_min": -1.3,
+        "a_max": 1.3
+      }
+    }
+  },
+  "confirmation_grid": {
+    "widths_m": [
+      1.35,
+      1.52,
+      1.8
+    ],
+    "heading_errors_deg": [
+      10.0,
+      18.0
+    ],
+    "wall_clearances_m": [
+      0.032,
+      0.055
+    ],
+    "wall_angular_rates_radps": [
+      0.08,
+      0.12
+    ],
+    "asymmetric_priorities": [
+      0.15,
+      0.85
+    ],
+    "asymmetric_speeds_mps": [
+      0.42,
+      0.52
+    ],
+    "asymmetric_width_m": 1.5
+  },
+  "budget_seconds": 3600,
+  "warmup_steps": 10,
+  "claim_scope": "Section-8 modular repair evaluation on the v2 development grids and an unseen confirmation grid. All methods share the 0.5 mm controller reserve and are audited at 2 cm continuous clearance. Tier-2 positive slack is accounted separately and never counted as hard safety certification.",
+  "required_clearance_m": 0.02,
+  "method_record": "configs/history/fleet_methods_20261120.json"
+}

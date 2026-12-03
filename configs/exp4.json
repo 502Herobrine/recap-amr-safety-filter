@@ -1,0 +1,34 @@
+{
+  "description": "Exp 4 warehouse benchmark: 30 m grid, 2.6 m rack bays, 1.6 m narrow and 3.6 m wide aisles; seeded random parking-spot tasks (200 per size) and the head-on narrow-aisle adversarial family (50 per size); current scope N in {4,8}; one audited fleet study per family, size and method group, paired across groups by instance",
+  "common_from": "configs/exp2.json",
+  "scenario": {
+    "world": {"type": "warehouse", "bay_length": 2.6},
+    "cruise_speed": 0.35,
+    "max_time": 180.0,
+    "priorities": {"mode": "uniform", "value": 0.5},
+    "waypoint_switch_m": 0.5,
+    "route_lanes": {"narrow_offset": 0.38, "wide_offset": 0.75, "ramp_m": 2.0, "wide_circulation": true},
+    "early_stop": "exact_fixed_point",
+    "trace": "compact",
+    "stagnation_window_s": 5.0,
+    "stagnation_position_span_m": 0.01,
+    "stagnation_goal_progress_m": 0.01
+  },
+  "length_band": [8, 24],
+  "scales": [4, 8],
+  "families": {
+    "random": {"first_seed": 1, "seed_count": 200},
+    "adversarial": {"first_seed": 1, "seed_count": 50}
+  },
+  "groups": {
+    "framework": ["full", "full_unguarded"],
+    "plain": ["full_plain"],
+    "disk": ["disk_hocbf"],
+    "poly": ["poly_cbf", "poly_cbf_plain"],
+    "orca": ["nh_orca"],
+    "dmpc": ["dmpc"]
+  },
+  "bootstrap_samples": 20000,
+  "bootstrap_seed": 20261110,
+  "method_record": "configs/history/fleet_methods_20261120.json"
+}

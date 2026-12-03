@@ -1,0 +1,123 @@
+{
+  "description": "Exp 3 three-car cascade, revised layout: the trailing car starts 0.5 m behind the yielder and both start at least 2 m ahead of their slots (A 1.0, C -0.5, passer 3.4). The layout was fixed by the static pocket_precheck rule (every instance initially admissible, every retreat route certified with >= 0.02 m margin) after the first three-car layout (exp3_pocket_3car.json) failed that rule; standard instance plus 30 shared seeded starts; Full, Ablation-2, Ablation-5 and Ablation-6 differ only in the declared factor",
+  "common_from": "configs/stage1.json",
+  "scenario": {
+    "name": "exp3_pocket_cascade",
+    "runner": "pocket",
+    "world": {
+      "type": "corridor",
+      "x_min": -4.0,
+      "x_max": 4.0,
+      "width": 1.0,
+      "pocket_x_min": -3.2,
+      "pocket_x_max": 0.8,
+      "pocket_top": 1.3
+    },
+    "layout": {
+      "type": "explicit",
+      "initial_states": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.15,
+          0.0
+        ],
+        [
+          3.4,
+          0.0,
+          3.141592653589793,
+          0.15,
+          0.0
+        ],
+        [
+          -0.5,
+          0.0,
+          0.0,
+          0.15,
+          0.0
+        ]
+      ],
+      "goals": [
+        [
+          3.2,
+          0.0,
+          0.0
+        ],
+        [
+          -3.2,
+          0.0,
+          3.141592653589793
+        ],
+        [
+          1.9,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "passer": 1,
+    "yielders": [
+      {
+        "robot": 0,
+        "pocket_pose": [
+          -1.3,
+          0.8,
+          0.0
+        ],
+        "clear_distance": 1.1
+      },
+      {
+        "robot": 2,
+        "pocket_pose": [
+          -2.55,
+          0.8,
+          0.0
+        ],
+        "clear_distance": 0.55
+      }
+    ],
+    "pass_envelope_top": 0.35,
+    "conflict_distance": 4.0,
+    "cruise_speed": 0.35,
+    "path_speed": 0.15,
+    "max_time": 240.0,
+    "priorities": {
+      "mode": "rank",
+      "ranks": [
+        1,
+        0,
+        2
+      ],
+      "high_share": 0.25
+    },
+    "stagnation_window_s": 5.0,
+    "stagnation_position_span_m": 0.01,
+    "stagnation_goal_progress_m": 0.01
+  },
+  "seed_count": 30,
+  "first_seed": 0,
+  "initial_offset_low": [
+    -0.05,
+    -0.03,
+    -0.017453292519943295,
+    0.0,
+    -0.01
+  ],
+  "initial_offset_high": [
+    0.05,
+    0.03,
+    0.017453292519943295,
+    0.02,
+    0.01
+  ],
+  "offset_frame": "body",
+  "methods": [
+    "full",
+    "ablation2",
+    "ablation5",
+    "ablation6"
+  ],
+  "reference": "full",
+  "include_standard": true
+}

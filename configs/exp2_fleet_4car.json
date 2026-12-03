@@ -1,0 +1,24 @@
+{
+  "description": "Exp 2 four-car paired study: standard instance plus 50 shared seeded starts; Full, Ablation-3 and Ablation-4 differ only in the declared factor",
+  "common_from": "configs/exp2.json",
+  "scenario": {
+    "name": "exp2_fleet_4car",
+    "world": {"type": "intersection", "half_extent": 4.0, "width": 3.6},
+    "layout": {"type": "intersection_lanes", "start": 3.0, "goal": 3.2, "lanes": [0.0]},
+    "cruise_speed": 0.35,
+    "max_time": 90.0,
+    "priorities": {"mode": "uniform", "value": 0.5},
+    "stagnation_window_s": 5.0,
+    "stagnation_position_span_m": 0.01,
+    "stagnation_goal_progress_m": 0.01
+  },
+  "seed_count": 50,
+  "first_seed": 0,
+  "initial_offset_low": [-0.05, -0.05, -0.03490658503988659, 0.0, -0.01],
+  "initial_offset_high": [0.05, 0.05, 0.03490658503988659, 0.02, 0.01],
+  "offset_frame": "body",
+  "methods": ["full", "ablation3", "ablation4"],
+  "reference": "full",
+  "include_standard": true,
+  "method_record": "configs/history/fleet_methods_20261120.json"
+}

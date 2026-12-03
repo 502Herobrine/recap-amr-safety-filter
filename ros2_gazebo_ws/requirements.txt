@@ -1,0 +1,7 @@
+# Python 3.10, ROS 2 Humble; installed into the repository .venv.
+numpy==1.26.4
+scipy==1.15.3
+numba==0.61.2
+# The same distribution supplies native C++ headers, libcasadi and IPOPT.
+casadi==3.8.2
+pytest==8.4.2

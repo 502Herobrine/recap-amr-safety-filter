@@ -1,0 +1,29 @@
+{
+  "common": {
+    "shape": {"half_length": 0.5, "half_width": 0.3},
+    "drive": {},
+    "geometry": {"epsilon_d": 0.001, "epsilon_s": 0.02, "kappa": 100.0, "pair_clearance": 0.02, "wall_clearance": 0.02},
+    "braking": {"a_eff": 1.0, "eta": 0.9, "epsilon_h": 0.0001, "k2": 2.0},
+    "parallel": {"angle_activation": 0.10471975511965977, "clearance_activation": 0.15, "k_omega": 2.0},
+    "stopping": {"dt": 0.02, "v_max": 0.6, "v_min": -0.1, "omega_max": 0.6, "omega_max_reverse": 0.5, "k_v": 50.0, "k_omega": 20.0, "a_stop": 0.5, "alpha_stop": 0.5, "gamma_v": 2.0, "gamma_omega": 2.0},
+    "qp": {"control_weights": [1.0, 0.3], "clf_penalty": 0.2},
+    "robustness": {"k2": 2.0, "gain_error": [0.0, 0.0], "drift_error": 0.0, "temporal_lipschitz": 0.0},
+    "safety_substeps": 10,
+    "nominal": {"speed_gain": 3.0, "heading_gain": 2.5, "omega_gain": 10.0, "circulation_gain": 1.6, "circulation_beta": 0.35, "goal_position_tolerance": 0.08, "goal_heading_tolerance": 0.08726646259971647}
+  },
+  "experiment": {
+    "name": "exp2",
+    "description": "Four symmetric AMRs start simultaneously from rest in a finite 3.6 m cross intersection",
+    "world": {"half_extent": 4.0, "width": 3.6},
+    "initial_states": [[-3.0, 0.0, 0.0, 0.0, 0.0], [0.0, -3.0, 1.5707963267948966, 0.0, 0.0], [3.0, 0.0, 3.141592653589793, 0.0, 0.0], [0.0, 3.0, -1.5707963267948966, 0.0, 0.0]],
+    "goals": [[3.2, 0.0, 0.0], [0.0, 3.2, 1.5707963267948966], [-3.2, 0.0, 3.141592653589793], [0.0, -3.2, -1.5707963267948966]],
+    "cruise_speed": 0.35,
+    "max_time": 90.0,
+    "priority": 0.5,
+    "circulation": true,
+    "require_initial_backup": true,
+    "stagnation_window_s": 5.0,
+    "stagnation_position_span_m": 0.01,
+    "stagnation_goal_progress_m": 0.01
+  }
+}

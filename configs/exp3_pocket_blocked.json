@@ -1,0 +1,33 @@
+{
+  "description": "Exp 3 negative control: a third car parked in the lane at the Stage 1 blocking probe pose (-1.1, 0.05, 0) does not take part in the yield, so the yielder's retreat is never certified clear; standard instance only; the expected and reported outcome is retreat_blocked with no liveness claim",
+  "common_from": "configs/stage1.json",
+  "scenario": {
+    "name": "exp3_pocket_blocked",
+    "runner": "pocket",
+    "world": {"type": "corridor", "x_min": -4.0, "x_max": 4.0, "width": 1.0, "pocket_x_min": -3.2, "pocket_x_max": 0.8, "pocket_top": 1.3},
+    "layout": {
+      "type": "explicit",
+      "initial_states": [[0.2, 0.0, 0.0, 0.15, 0.0], [2.8, 0.0, 3.141592653589793, 0.15, 0.0], [-1.1, 0.05, 0.0, 0.0, 0.0]],
+      "goals": [[3.2, 0.0, 0.0], [-3.2, 0.0, 3.141592653589793], [-1.1, 0.05, 0.0]]
+    },
+    "passer": 1,
+    "yielders": [{"robot": 0, "pocket_pose": [-2.0, 0.8, 0.0], "clear_distance": 1.1}],
+    "pass_envelope_top": 0.35,
+    "conflict_distance": 4.0,
+    "cruise_speed": 0.35,
+    "path_speed": 0.15,
+    "max_time": 60.0,
+    "priorities": {"mode": "rank", "ranks": [1, 0, 2], "high_share": 0.25},
+    "stagnation_window_s": 5.0,
+    "stagnation_position_span_m": 0.01,
+    "stagnation_goal_progress_m": 0.01
+  },
+  "seed_count": 0,
+  "first_seed": 0,
+  "initial_offset_low": [0.0, 0.0, 0.0, 0.0, 0.0],
+  "initial_offset_high": [0.0, 0.0, 0.0, 0.0, 0.0],
+  "offset_frame": "body",
+  "methods": ["full", "ablation2", "ablation5", "ablation6"],
+  "reference": "full",
+  "include_standard": true
+}

@@ -1,0 +1,3 @@
+#!/usr/bin/env python3
+from distributed_controller.scenario_node import main
+main()

@@ -1,0 +1,9 @@
+{
+  "seed_count": 20,
+  "first_seed": 0,
+  "initial_jitter": [0.05, 0.01, 0.03490658503988659, 0.01, 0.01],
+  "stagnation_window_s": 10.0,
+  "stagnation_position_span_m": 0.001,
+  "stagnation_goal_progress_m": 0.001,
+  "parallel_diagnostics": true
+}

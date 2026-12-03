@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark dataset, please cite the accompanying manuscript."
+type: software
+title: "RECAP: Certified Distributed Safety Filtering for Rectangular Differential-Drive Mobile Robots in Narrow Corridors"
+authors:
+  - family-names: "Hu"
+    given-names: "Tong"
+    affiliation: "College of Mechanical and Vehicle Engineering, Chongqing University, Chongqing 400044, China"
+    email: "t_hu@stu.cqu.edu.cn"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-03"
+keywords:
+  - control barrier functions
+  - autonomous mobile robots
+  - separating axis theorem
+  - distributed safety filter
+  - narrow corridor navigation
+  - ROS 2
+  - Gazebo

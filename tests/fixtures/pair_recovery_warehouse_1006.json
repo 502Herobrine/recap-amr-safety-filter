@@ -1,0 +1,233 @@
+{
+  "common": {
+    "shape": {
+      "half_length": 0.5,
+      "half_width": 0.3
+    },
+    "drive": {},
+    "geometry": {
+      "epsilon_d": 0.001,
+      "epsilon_s": 0.001,
+      "kappa": 100.0,
+      "pair_clearance": 0.0205,
+      "wall_clearance": 0.0205
+    },
+    "braking": {
+      "a_eff": 0.5,
+      "eta": 0.9,
+      "epsilon_h": 0.0001,
+      "k2": 2.0
+    },
+    "parallel": {
+      "angle_activation": 0.10471975511965977,
+      "clearance_activation": 0.15,
+      "k_omega": 2.0
+    },
+    "stopping": {
+      "dt": 0.02,
+      "v_max": 0.6,
+      "v_min": -0.1,
+      "omega_max": 0.6,
+      "omega_max_reverse": 0.5,
+      "k_v": 50.0,
+      "k_omega": 20.0,
+      "a_stop": 0.5,
+      "alpha_stop": 0.5,
+      "gamma_v": 9.0,
+      "gamma_omega": 8.0
+    },
+    "qp": {
+      "control_weights": [
+        1.0,
+        0.3
+      ],
+      "clf_penalty": 0.2
+    },
+    "robustness": {
+      "k2": 2.0,
+      "gain_error": [
+        0.0,
+        0.0
+      ],
+      "drift_error": 0.0,
+      "temporal_lipschitz": 0.0
+    },
+    "pocket_budget": {},
+    "safety_substeps": 10,
+    "nominal": {
+      "speed_gain": 3.0,
+      "heading_gain": 2.5,
+      "omega_gain": 10.0,
+      "circulation_gain": 1.6,
+      "circulation_beta": 0.35,
+      "goal_position_tolerance": 0.08,
+      "goal_heading_tolerance": 0.08726646259971647
+    },
+    "required_clearance_m": 0.02
+  },
+  "scenario": {
+    "world": {
+      "type": "warehouse",
+      "bay_length": 2.6
+    },
+    "cruise_speed": 0.35,
+    "max_time": 180.0,
+    "priorities": {
+      "mode": "uniform",
+      "value": 0.5
+    },
+    "waypoint_switch_m": 0.5,
+    "route_lanes": {
+      "narrow_offset": 0.38,
+      "wide_offset": 0.75,
+      "ramp_m": 2.0,
+      "wide_circulation": true
+    },
+    "early_stop": "exact_guard_fixed_point",
+    "trace": "compact",
+    "stagnation_window_s": 5.0,
+    "stagnation_position_span_m": 0.01,
+    "stagnation_goal_progress_m": 0.01,
+    "name": "exp4_random_n04",
+    "task_sampler": {
+      "family": "random",
+      "count": 4,
+      "length_band": [
+        8,
+        24
+      ]
+    },
+    "routes": [
+      [
+        [
+          -4.4,
+          4.4
+        ],
+        [
+          0.0,
+          4.4
+        ],
+        [
+          0.0,
+          -4.4
+        ],
+        [
+          4.4,
+          -4.4
+        ]
+      ],
+      [
+        [
+          -13.2,
+          4.4
+        ]
+      ],
+      [
+        [
+          4.4,
+          4.4
+        ]
+      ],
+      []
+    ],
+    "route_classes": [
+      [
+        "wide",
+        "wide",
+        "narrow",
+        "wide",
+        "wide"
+      ],
+      [
+        "wide",
+        "wide"
+      ],
+      [
+        "wide",
+        "wide"
+      ],
+      [
+        "wide"
+      ]
+    ],
+    "initial_states": [
+      [
+        -4.4,
+        6.8,
+        -1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      [
+        -13.2,
+        -6.8,
+        1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      [
+        4.4,
+        2.0,
+        1.5707963267948966,
+        0.0,
+        0.0
+      ],
+      [
+        -6.8,
+        13.2,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "goals": [
+      [
+        4.4,
+        -6.8,
+        -1.5707963267948966
+      ],
+      [
+        -2.0,
+        4.4,
+        0.0
+      ],
+      [
+        -6.8,
+        4.4,
+        3.141592653589793
+      ],
+      [
+        6.8,
+        13.2,
+        0.0
+      ]
+    ],
+    "review_metrics": true,
+    "profile_control_chain": true
+  },
+  "method": {
+    "name": "full_local_static_local",
+    "capability_projection": true,
+    "circulation": true,
+    "static_capability_domain": true,
+    "corner_wall_cbf": true,
+    "keep_separation_branch": true,
+    "prefer_sat": true,
+    "wall_state_assertions_in_qp": false,
+    "terminal_capture": true,
+    "terminal_recovery": true,
+    "terminal_drift_share": false,
+    "sampled_separation": true,
+    "route_tangent_circulation": true,
+    "neighbor_radius": 4.0,
+    "terminal_feasible_braking": true,
+    "static_frozen_axis_recovery": true,
+    "pair_frozen_axis_recovery": true,
+    "pair_braking_continuation": true,
+    "terminal_finite_inward_stop_target": true,
+    "exact_hold_responsibility": true,
+    "static_distance": {
+      "range_m": 2.5
+    }
+  }
+}

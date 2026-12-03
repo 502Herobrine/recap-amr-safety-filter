@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "scope": "stage3_C01_calibration_only_v1",
+  "calibration_only": true,
+  "profile": {
+    "id": "C01_v_020_neg_r0_s3111_fit",
+    "phase": "fit",
+    "seed": 3111,
+    "active_robot_id": 0,
+    "axis": 0,
+    "signed_pulse": -0.02,
+    "preconditioning_holds": 0,
+    "hold_count": 1
+  },
+  "batch_phase": "fit",
+  "seed": 3111,
+  "gazebo_seed": 3111,
+  "execution_protocol": "synchronous",
+  "calibration_session_id": "97cd0c934c844c2a99891736a440ed21",
+  "world": {
+    "x_min": -4.0,
+    "x_max": 4.0,
+    "width": 1.38
+  },
+  "shape": {
+    "half_length": 0.5,
+    "half_width": 0.3
+  },
+  "placement": [
+    [
+      -3.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      3.0,
+      0.0,
+      3.141592653589793,
+      0.0,
+      0.0
+    ]
+  ],
+  "limits": {
+    "profile_simulation_horizon_s": 5.0,
+    "precondition_timeout_s": 3.0,
+    "hold_s": 0.02,
+    "physics_step_s": 0.001,
+    "watchdog_s": 0.12,
+    "online_deadline_s": 0.02,
+    "physical_clearance_line_m": 0.02,
+    "outer_wall_timeout_s": 180.0
+  },
+  "physical_model": {
+    "motor_time_constant_s": 0.02,
+    "execution_delay_s": 0.0,
+    "raw_v_bounds": [
+      -1.8,
+      1.8
+    ],
+    "raw_omega_bounds": [
+      -1.3,
+      1.3
+    ],
+    "wheel_effort_limit_nm": [
+      20.0,
+      20.0
+    ],
+    "wheel_radius_m": 0.12,
+    "wheel_separation_m": 0.48,
+    "legacy_tracking_gains": [
+      12.0,
+      16.0
+    ]
+  },
+  "observation": {
+    "position_error_m": 0.0,
+    "yaw_error_rad": 0.0,
+    "observation_delay_s": 0.0,
+    "execution_delay_s": 0.0
+  },
+  "probe_plan_binding": {
+    "path": "results/stage3/native_20261119/motor_memory_adapter_design_read_v1/probe_plan.json",
+    "sha256": "efb2f6b2d8911909715df18b397216b053361667d73dd86daa5469178f305ee6",
+    "bytes": 7563
+  },
+  "main_task_binding": {
+    "path": "ros2_gazebo_ws/src/distributed_controller/config/exp1.json",
+    "sha256": "343bebc2ac03010ff8db3cc62926ffb9cda52b5a786c9f7b75fbaefb957afb2f",
+    "bytes": 2308
+  },
+  "original_main_task_identity": {
+    "name": "exp1",
+    "initial_states": [
+      [
+        -3,
+        -0.345,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0.345,
+        3.141592653589793,
+        0,
+        0
+      ]
+    ],
+    "goals": [
+      [
+        3.2,
+        -0.345,
+        0
+      ],
+      [
+        -3.2,
+        0.345,
+        3.141592653589793
+      ]
+    ],
+    "max_time": 90.0,
+    "used_by_calibration": false
+  },
+  "confirmation_binding": null,
+  "confirmation_physical_model_digest": null,
+  "original_control_contract_status": "not_granted_cal_only",
+  "original_NET_error_bound": [
+    0.0,
+    0.0
+  ],
+  "independent_gain_supported": false,
+  "pointwise_supported": false,
+  "finite_supported": false,
+  "C02_C05_implemented": false,
+  "C06_full_matrix_confirmed": false,
+  "main_task_acceptance": false,
+  "candidate_installed": false,
+  "plant_model_digest": "7c38600afad94d52d38fe5e7962d080ca1f873993ac29a5c3642a3e569853099"
+}

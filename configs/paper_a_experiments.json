@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "description": "Paper A supplementary experiments: fixed-width paired sweep and independent Gazebo Exp 1 validation. No outcome-dependent resampling or tuning.",
+  "base_protocol": "configs/mainline_recovery_v3_section8.json",
+  "widths_m": [1.30, 1.38, 1.48, 1.60, 1.80, 2.00, 2.40],
+  "heading_deg": 12.0,
+  "priority": 0.5,
+  "initial_speed_mps": 0.35,
+  "seed_count": 25,
+  "first_seed": 1001,
+  "methods": ["full_v3_core", "full_core", "poly_cbf", "dmpc_core", "disk_hocbf", "nh_orca"],
+  "bootstrap_samples": 20000,
+  "bootstrap_seed": 20261116,
+  "wall_budget_seconds_per_width": 2400,
+  "gazebo": {
+    "base_config": "ros2_gazebo_ws/src/distributed_controller/config/exp1.json",
+    "seeds": [1001, 1002, 1003, 1004, 1005],
+    "include_standard": true,
+    "initial_pose_offset_low": [-0.04, -0.008, -0.008726646259971648],
+    "initial_pose_offset_high": [0.04, 0.008, 0.008726646259971648],
+    "wall_duration_s": 170.0,
+    "required_clearance_m": 0.02,
+    "start_contract": "Both physical robots spawn at rest on opposite right-hand lanes; randomize poses only. Clean observations, zero injected transport delay, 20 ms motor lag. No HIL claim."
+  },
+  "method_record": "configs/history/fleet_methods_20261120.json"
+}

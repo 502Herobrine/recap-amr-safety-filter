@@ -1,0 +1,4049 @@
+{
+  "physical_parameters": {
+    "robot_length_m": 1.0,
+    "robot_width_m": 0.6,
+    "robot_half_length_m": 0.5,
+    "robot_half_width_m": 0.3,
+    "pair_clearance_margin_m": 0.02,
+    "wall_clearance_margin_m": 0.02,
+    "v_max_m_s": 0.6,
+    "v_min_m_s": -0.1,
+    "omega_max_rad_s": 0.6,
+    "dt_s": 0.02,
+    "control_frequency_hz": 50.0,
+    "corridor_standard_width_m": 1.6,
+    "corridor_extreme_narrow_width_m": 0.95,
+    "robot_circumradius_m": 0.5831,
+    "disk_min_passing_width_m": 2.392,
+    "rect_parallel_min_width_m": 1.26,
+    "smoothing_epsilon_d": 0.001,
+    "smoothing_epsilon_s": 0.001,
+    "smoothing_kappa": 100,
+    "axis_tiebreak_m": 1e-10,
+    "numerical_margin_m": 0.0005,
+    "numerical_clearance_m": 0.0205,
+    "gazebo_rho_m": 0.003975472911469489,
+    "gazebo_pair_clearance_m": 0.02845094582293898,
+    "gazebo_wall_clearance_m": 0.02447547291146949,
+    "residual_v_mps2": 1.1,
+    "residual_omega_radps2": 0.8,
+    "gazebo_k2": 4,
+    "motor_lag_ms": 20,
+    "physics_step_ms": 1,
+    "replan_ms": 100,
+    "budget_ms": 20,
+    "safety_substeps": 10,
+    "width_range_m": [
+      1.38,
+      2.4
+    ],
+    "corridor_length_m": 8.0,
+    "corridor_half_length_m": 4.0,
+    "start_abs_x_m": 3.0,
+    "goal_abs_x_m": 3.2,
+    "goal_pos_tol_m": 0.08,
+    "goal_yaw_tol_deg": 5,
+    "cruise_speed_mps": 0.35,
+    "heading_A_deg": 12,
+    "heading_B_deg": 15,
+    "initial_v_A_mps": 0.35,
+    "initial_v_B_mps": 0.5,
+    "initial_v_second_mps": 0.15,
+    "position_error_mm": 1,
+    "yaw_error_rad": 0.005,
+    "over_position_error_mm": 30,
+    "over_yaw_error_deg": 1.5,
+    "bias_start_s": 3,
+    "speed_tube_v_mps": 0.03,
+    "speed_tube_omega_radps": 0.02,
+    "slew_limit_v_mps2": 0.3,
+    "slew_limit_omega_radps2": 0.3,
+    "capture_floor_v_mps": 0.1,
+    "capture_floor_omega_radps": 0.051,
+    "max_obs_age_ms": 100,
+    "stop_tol_mps": 0.001,
+    "stagnation_window_s": 5,
+    "stagnation_span_mm": 10,
+    "qp_weight_v": 1.0,
+    "qp_weight_omega": 0.3,
+    "qp_clf_penalty": 0.2,
+    "qp_tier2_safety_weight": 100,
+    "qp_tier2_parallel_weight": 10,
+    "qp_tier2_slack_quad": 10,
+    "qp_tier2_brake_reg": 0.001,
+    "a_stop_mps2": 0.5,
+    "alpha_stop_radps2": 0.5,
+    "parallel_angle_deg": 6,
+    "parallel_clearance_m": 0.15,
+    "parallel_k_omega": 2.0,
+    "time_noninferiority_s": 2,
+    "se2_tolerance_m": 2e-15,
+    "braking_a_eff": 0.5,
+    "braking_eta": 0.9,
+    "braking_epsilon_h": 0.0001,
+    "numerical_k2": 2,
+    "a_min_mps2": -1.8,
+    "a_max_mps2": 1.8,
+    "alpha_max_radps2": 1.3,
+    "damping_v_bound_mps2": 0.3,
+    "damping_omega_bound_radps2": 0.3,
+    "damping_v_slope": 0.25,
+    "damping_omega_slope": 0.2,
+    "auditor_substep_ms": 2,
+    "geometry_heading_deg": 20,
+    "geometry_width_m": 1.38,
+    "planned_confirm_tasks": 2154,
+    "planned_primary_seeds": 299,
+    "planned_descriptive_seeds": 60,
+    "cpu_logical_cores": 10,
+    "host_ram_gib": 11.68
+  },
+  "python_benchmarks": {
+    "exp1_corridor_passing": {
+      "full_proposed": {
+        "name": "Full (Proposed Smooth SAT + Decoupled CBF)",
+        "success_rate_percent": 100.0,
+        "standard_completion_time_s": 20.56,
+        "seed100_completion_time_s": 20.58,
+        "min_pair_clearance_m": 0.02,
+        "min_wall_clearance_m": 0.02,
+        "tier2_slack_rate_percent": 0.0,
+        "status": "goals_reached"
+      },
+      "disk_hocbf_baseline": {
+        "name": "Disk-HOCBF (Circumscribed Circle Baseline)",
+        "success_rate_percent": 0.0,
+        "standard_completion_time_s": 90.0,
+        "seed100_completion_time_s": 90.0,
+        "min_pair_clearance_m": 0.0,
+        "min_wall_clearance_m": 0.0,
+        "tier2_slack_rate_percent": 100.0,
+        "status": "stagnation_deadlock"
+      },
+      "ablation1_no_parallel_constraint": {
+        "name": "Ablation-1 (Without Parallel Boundary Barrier)",
+        "success_rate_percent": 45.0,
+        "status": "singular_oscillation_or_stagnation"
+      }
+    },
+    "frozen_studies": {
+      "A": {
+        "width_m": 1.38,
+        "priority": 0.5,
+        "horizon_s": 90.0,
+        "rows": {
+          "full": {
+            "n": 25,
+            "task": 25,
+            "hard": 25,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "time": 18.8736,
+            "pair_mm": 76.9389,
+            "wall_mm": 20.5033,
+            "priority": 0
+          },
+          "nonrot": {
+            "n": 25,
+            "task": 25,
+            "hard": 13,
+            "tier2": 24,
+            "max_slack": 61.1166,
+            "time": 19.1112,
+            "pair_mm": 56.1646,
+            "wall_mm": 20.5036,
+            "priority": 0
+          },
+          "wall": {
+            "n": 25,
+            "task": 25,
+            "hard": 3,
+            "tier2": 31,
+            "max_slack": 164.665,
+            "time": 18.8712,
+            "pair_mm": 76.9307,
+            "wall_mm": 20.5086,
+            "priority": 1
+          },
+          "support": {
+            "n": 25,
+            "task": 25,
+            "hard": 25,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "time": 18.8736,
+            "pair_mm": 76.9389,
+            "wall_mm": 20.5033,
+            "priority": 0
+          },
+          "poly": {
+            "n": 25,
+            "task": 25,
+            "hard": 0,
+            "tier2": 212,
+            "max_slack": 7.2573,
+            "time": 20.1048,
+            "pair_mm": 60.5083,
+            "wall_mm": 20.7442,
+            "priority": 0
+          },
+          "shared": {
+            "n": 25,
+            "task": 25,
+            "hard": 0,
+            "tier2": 212,
+            "max_slack": 7.2573,
+            "time": 20.1048,
+            "pair_mm": 60.5083,
+            "wall_mm": 20.7442,
+            "priority": 0
+          },
+          "dmpc": {
+            "n": 25,
+            "task": 25,
+            "hard": 0,
+            "tier2": 3225,
+            "max_slack": 9.65e-07,
+            "time": 18.1256,
+            "pair_mm": 73.9191,
+            "wall_mm": 20.4898,
+            "priority": 0
+          },
+          "disk": {
+            "n": 25,
+            "task": 0,
+            "hard": 0,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "time": null,
+            "pair_mm": 3368.3837,
+            "wall_mm": 162.0524,
+            "priority": 0
+          },
+          "disk_shared": {
+            "n": 25,
+            "task": 0,
+            "hard": 0,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "time": null,
+            "pair_mm": 3368.3837,
+            "wall_mm": 162.0524,
+            "priority": 0
+          },
+          "orca": {
+            "n": 25,
+            "task": 0,
+            "hard": 0,
+            "tier2": 0,
+            "max_slack": 2.77e-17,
+            "time": null,
+            "pair_mm": 270.3782,
+            "wall_mm": 70.3081,
+            "priority": 0
+          },
+          "proj": {
+            "n": 25,
+            "task": 25,
+            "hard": 25,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "time": 18.8736,
+            "pair_mm": 76.9389,
+            "wall_mm": 20.5033,
+            "priority": 0
+          }
+        },
+        "comparisons": {
+          "nonrot": {
+            "time_ci": [
+              -0.2376,
+              -0.2504,
+              -0.224,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 0.0015
+          },
+          "wall": {
+            "time_ci": [
+              0.0024,
+              -0.0032,
+              0.008,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 1.91e-06
+          },
+          "support": {
+            "time_ci": [
+              0.0,
+              0.0,
+              0.0,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 1.0
+          },
+          "poly": {
+            "time_ci": [
+              -1.2312,
+              -1.2696,
+              -1.1944,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 5.96e-07
+          },
+          "shared": {
+            "time_ci": [
+              -1.2312,
+              -1.2688,
+              -1.1944,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 5.96e-07
+          },
+          "dmpc": {
+            "time_ci": [
+              0.748,
+              0.716,
+              0.776,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 5.96e-07
+          },
+          "disk": {
+            "time_ci": [
+              null,
+              null,
+              null,
+              0
+            ],
+            "task_p": 5.96e-07,
+            "hard_p": 5.96e-07
+          },
+          "disk_shared": {
+            "time_ci": [
+              null,
+              null,
+              null,
+              0
+            ],
+            "task_p": 5.96e-07,
+            "hard_p": 5.96e-07
+          },
+          "orca": {
+            "time_ci": [
+              null,
+              null,
+              null,
+              0
+            ],
+            "task_p": 5.96e-07,
+            "hard_p": 5.96e-07
+          },
+          "proj": {
+            "time_ci": [
+              0.0,
+              0.0,
+              0.0,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 1.0
+          }
+        },
+        "full_cp": [
+          0.8628,
+          1.0
+        ],
+        "standard": {
+          "full": {
+            "time": 18.86,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "pair_mm": 89.1412,
+            "wall_mm": 20.5422,
+            "proj_changed": 6
+          },
+          "poly": {
+            "time": 20.02,
+            "tier2": 5,
+            "max_slack": 7.036,
+            "pair_mm": 69.6278,
+            "wall_mm": 21.3459,
+            "proj_changed": 0
+          }
+        }
+      },
+      "B": {
+        "width_m": 1.48,
+        "priority": 0,
+        "horizon_s": 90.0,
+        "rows": {
+          "full": {
+            "n": 25,
+            "task": 25,
+            "hard": 25,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "time": 20.0512,
+            "pair_mm": 123.5906,
+            "wall_mm": 20.6918,
+            "priority": 405
+          },
+          "nonrot": {
+            "n": 25,
+            "task": 25,
+            "hard": 0,
+            "tier2": 48,
+            "max_slack": 77.8208,
+            "time": 22.244,
+            "pair_mm": 116.7836,
+            "wall_mm": 20.6918,
+            "priority": 434
+          },
+          "wall": {
+            "n": 25,
+            "task": 25,
+            "hard": 1,
+            "tier2": 67,
+            "max_slack": 172.3563,
+            "time": 20.1904,
+            "pair_mm": 124.4226,
+            "wall_mm": 20.6936,
+            "priority": 413
+          },
+          "support": {
+            "n": 25,
+            "task": 25,
+            "hard": 25,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "time": 20.0512,
+            "pair_mm": 123.5906,
+            "wall_mm": 20.6918,
+            "priority": 405
+          },
+          "poly": {
+            "n": 25,
+            "task": 0,
+            "hard": 0,
+            "tier2": 29638,
+            "max_slack": 7.2798,
+            "time": null,
+            "pair_mm": 72.1543,
+            "wall_mm": 20.4439,
+            "priority": 2
+          },
+          "shared": {
+            "n": 25,
+            "task": 1,
+            "hard": 0,
+            "tier2": 2382,
+            "max_slack": 7.8118,
+            "time": 87.54,
+            "pair_mm": 72.1543,
+            "wall_mm": 19.6252,
+            "priority": 37
+          },
+          "dmpc": {
+            "n": 25,
+            "task": 25,
+            "hard": 0,
+            "tier2": 5305,
+            "max_slack": 0.01,
+            "time": 18.168,
+            "pair_mm": 124.4132,
+            "wall_mm": 20.8256,
+            "priority": 0
+          },
+          "disk": {
+            "n": 25,
+            "task": 0,
+            "hard": 0,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "time": null,
+            "pair_mm": 3049.5244,
+            "wall_mm": 148.7526,
+            "priority": 0
+          },
+          "disk_shared": {
+            "n": 25,
+            "task": 0,
+            "hard": 0,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "time": null,
+            "pair_mm": 3049.5244,
+            "wall_mm": 148.7526,
+            "priority": 0
+          },
+          "orca": {
+            "n": 25,
+            "task": 0,
+            "hard": 0,
+            "tier2": 1318,
+            "max_slack": 0.0186,
+            "time": null,
+            "pair_mm": 197.7505,
+            "wall_mm": 70.2976,
+            "priority": 0
+          },
+          "proj": {
+            "n": 25,
+            "task": 25,
+            "hard": 0,
+            "tier2": 677,
+            "max_slack": 0.5887,
+            "time": 20.3504,
+            "pair_mm": 123.5906,
+            "wall_mm": 20.6918,
+            "priority": 677
+          }
+        },
+        "comparisons": {
+          "nonrot": {
+            "time_ci": [
+              -2.1928,
+              -2.2968,
+              -2.092,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 5.96e-07
+          },
+          "wall": {
+            "time_ci": [
+              -0.1392,
+              -0.2192,
+              -0.0704,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 5.96e-07
+          },
+          "support": {
+            "time_ci": [
+              0.0,
+              0.0,
+              0.0,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 1.0
+          },
+          "poly": {
+            "time_ci": [
+              null,
+              null,
+              null,
+              0
+            ],
+            "task_p": 5.96e-07,
+            "hard_p": 5.96e-07
+          },
+          "shared": {
+            "time_ci": [
+              -67.72,
+              -67.72,
+              -67.72,
+              1
+            ],
+            "task_p": 7.15e-07,
+            "hard_p": 5.96e-07
+          },
+          "dmpc": {
+            "time_ci": [
+              1.8832,
+              1.8288,
+              1.9352,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 5.96e-07
+          },
+          "disk": {
+            "time_ci": [
+              null,
+              null,
+              null,
+              0
+            ],
+            "task_p": 5.96e-07,
+            "hard_p": 5.96e-07
+          },
+          "disk_shared": {
+            "time_ci": [
+              null,
+              null,
+              null,
+              0
+            ],
+            "task_p": 5.96e-07,
+            "hard_p": 5.96e-07
+          },
+          "orca": {
+            "time_ci": [
+              null,
+              null,
+              null,
+              0
+            ],
+            "task_p": 5.96e-07,
+            "hard_p": 5.96e-07
+          },
+          "proj": {
+            "time_ci": [
+              -0.2992,
+              -0.3032,
+              -0.2952,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 5.96e-07
+          }
+        },
+        "full_cp": [
+          0.8628,
+          1.0
+        ],
+        "standard": {
+          "full": {
+            "time": 20.06,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "pair_mm": 133.8731,
+            "wall_mm": 25.2439,
+            "proj_changed": 45
+          },
+          "poly": {
+            "time": 90.0,
+            "tier2": 102,
+            "max_slack": 7.0097,
+            "pair_mm": 102.3879,
+            "wall_mm": 23.2269,
+            "proj_changed": 0
+          }
+        }
+      },
+      "D": {
+        "width_m": 3.6,
+        "priority": 0.5,
+        "horizon_s": 90.0,
+        "rows": {
+          "full": {
+            "n": 25,
+            "task": 25,
+            "hard": 25,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "time": 26.7272,
+            "pair_mm": 571.4436,
+            "wall_mm": 148.3649,
+            "priority": 2
+          },
+          "local": {
+            "n": 25,
+            "task": 25,
+            "hard": 25,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "time": 26.7416,
+            "pair_mm": 571.4376,
+            "wall_mm": 148.3605,
+            "priority": 0
+          },
+          "nonrot": {
+            "n": 25,
+            "task": 25,
+            "hard": 0,
+            "tier2": 1385,
+            "max_slack": 14.615,
+            "time": 37.3016,
+            "pair_mm": 557.08,
+            "wall_mm": 94.6419,
+            "priority": 714
+          },
+          "wall": {
+            "n": 25,
+            "task": 25,
+            "hard": 0,
+            "tier2": 521,
+            "max_slack": 11.2436,
+            "time": 26.5696,
+            "pair_mm": 571.4436,
+            "wall_mm": 157.4681,
+            "priority": 0
+          },
+          "support": {
+            "n": 25,
+            "task": 25,
+            "hard": 25,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "time": 26.7272,
+            "pair_mm": 571.4436,
+            "wall_mm": 148.3649,
+            "priority": 0
+          },
+          "poly": {
+            "n": 25,
+            "task": 25,
+            "hard": 0,
+            "tier2": 637,
+            "max_slack": 20.954,
+            "time": 26.5256,
+            "pair_mm": 571.4376,
+            "wall_mm": 159.8647,
+            "priority": 0
+          },
+          "shared": {
+            "n": 25,
+            "task": 25,
+            "hard": 0,
+            "tier2": 637,
+            "max_slack": 20.954,
+            "time": 26.6136,
+            "pair_mm": 571.4376,
+            "wall_mm": 159.8647,
+            "priority": 0
+          },
+          "dmpc": {
+            "n": 25,
+            "task": 0,
+            "hard": 0,
+            "tier2": 45,
+            "max_slack": 5.58e-07,
+            "time": null,
+            "pair_mm": 39.9883,
+            "wall_mm": 443.6185,
+            "priority": 0
+          },
+          "disk": {
+            "n": 25,
+            "task": 25,
+            "hard": 25,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "time": 26.6456,
+            "pair_mm": 571.4376,
+            "wall_mm": 148.3227,
+            "priority": 0
+          },
+          "orca": {
+            "n": 25,
+            "task": 0,
+            "hard": 0,
+            "tier2": 0,
+            "max_slack": 2.05e-17,
+            "time": null,
+            "pair_mm": 131.6991,
+            "wall_mm": 443.6076,
+            "priority": 0
+          },
+          "proj": {
+            "n": 25,
+            "task": 25,
+            "hard": 25,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "time": 26.7272,
+            "pair_mm": 571.4436,
+            "wall_mm": 148.3649,
+            "priority": 0
+          }
+        },
+        "comparisons": {
+          "local": {
+            "time_ci": [
+              -0.0144,
+              -0.0296,
+              -0.0024,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 1.0
+          },
+          "nonrot": {
+            "time_ci": [
+              -10.5744,
+              -13.4152,
+              -7.5944,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 5.96e-07
+          },
+          "wall": {
+            "time_ci": [
+              0.1576,
+              0.1304,
+              0.184,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 5.96e-07
+          },
+          "support": {
+            "time_ci": [
+              0.0,
+              0.0,
+              0.0,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 1.0
+          },
+          "poly": {
+            "time_ci": [
+              0.2016,
+              0.1736,
+              0.2296,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 5.96e-07
+          },
+          "shared": {
+            "time_ci": [
+              0.1136,
+              0.0864,
+              0.1408,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 5.96e-07
+          },
+          "dmpc": {
+            "time_ci": [
+              null,
+              null,
+              null,
+              0
+            ],
+            "task_p": 5.96e-07,
+            "hard_p": 5.96e-07
+          },
+          "disk": {
+            "time_ci": [
+              0.0816,
+              0.0704,
+              0.0936,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 1.0
+          },
+          "orca": {
+            "time_ci": [
+              null,
+              null,
+              null,
+              0
+            ],
+            "task_p": 5.96e-07,
+            "hard_p": 5.96e-07
+          },
+          "proj": {
+            "time_ci": [
+              0.0,
+              0.0,
+              0.0,
+              25
+            ],
+            "task_p": 1.0,
+            "hard_p": 1.0
+          }
+        },
+        "full_cp": [
+          0.8628,
+          1.0
+        ],
+        "standard": {
+          "full": {
+            "time": 26.72,
+            "tier2": 0,
+            "max_slack": 0.0,
+            "pair_mm": 672.7191,
+            "wall_mm": 158.2089,
+            "proj_changed": 0
+          },
+          "poly": {
+            "time": 26.56,
+            "tier2": 48,
+            "max_slack": 12.362,
+            "pair_mm": 672.7194,
+            "wall_mm": 173.2168,
+            "proj_changed": 0
+          }
+        }
+      },
+      "C": {
+        "widths_m": [
+          1.3,
+          1.38,
+          1.48,
+          1.6,
+          1.8,
+          2.0,
+          2.4
+        ],
+        "matrix": {
+          "full": [
+            [
+              24,
+              22
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ]
+          ],
+          "nonrot": [
+            [
+              25,
+              4
+            ],
+            [
+              25,
+              13
+            ],
+            [
+              25,
+              16
+            ],
+            [
+              25,
+              11
+            ],
+            [
+              25,
+              16
+            ],
+            [
+              25,
+              14
+            ],
+            [
+              25,
+              19
+            ]
+          ],
+          "wall": [
+            [
+              20,
+              1
+            ],
+            [
+              25,
+              3
+            ],
+            [
+              25,
+              5
+            ],
+            [
+              25,
+              8
+            ],
+            [
+              25,
+              10
+            ],
+            [
+              25,
+              10
+            ],
+            [
+              25,
+              12
+            ]
+          ],
+          "support": [
+            [
+              24,
+              22
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ]
+          ],
+          "poly": [
+            [
+              3,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ]
+          ],
+          "shared": [
+            [
+              3,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ]
+          ],
+          "dmpc": [
+            [
+              16,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              0
+            ]
+          ],
+          "disk": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "orca": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "proj": [
+            [
+              24,
+              22
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ]
+          ]
+        },
+        "holm": {
+          "nonrot": [
+            [
+              1.0,
+              0.0002
+            ],
+            [
+              1.0,
+              0.0093
+            ],
+            [
+              1.0,
+              0.0664
+            ],
+            [
+              1.0,
+              0.0026
+            ],
+            [
+              1.0,
+              0.0664
+            ],
+            [
+              1.0,
+              0.0176
+            ],
+            [
+              1.0,
+              0.4688
+            ]
+          ],
+          "wall": [
+            [
+              1.0,
+              2.57e-05
+            ],
+            [
+              1.0,
+              1.57e-05
+            ],
+            [
+              1.0,
+              4.96e-05
+            ],
+            [
+              1.0,
+              0.0004
+            ],
+            [
+              1.0,
+              0.0014
+            ],
+            [
+              1.0,
+              0.0014
+            ],
+            [
+              1.0,
+              0.0049
+            ]
+          ],
+          "support": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "poly": [
+            [
+              0.0003,
+              1.57e-05
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ]
+          ],
+          "shared": [
+            [
+              0.0003,
+              1.57e-05
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ]
+          ],
+          "dmpc": [
+            [
+              1.0,
+              1.57e-05
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ],
+            [
+              1.0,
+              3.76e-06
+            ]
+          ],
+          "disk": [
+            [
+              6.08e-06,
+              1.57e-05
+            ],
+            [
+              3.76e-06,
+              3.76e-06
+            ],
+            [
+              3.76e-06,
+              3.76e-06
+            ],
+            [
+              3.76e-06,
+              3.76e-06
+            ],
+            [
+              3.76e-06,
+              3.76e-06
+            ],
+            [
+              3.76e-06,
+              3.76e-06
+            ],
+            [
+              3.76e-06,
+              3.76e-06
+            ]
+          ],
+          "orca": [
+            [
+              6.08e-06,
+              1.57e-05
+            ],
+            [
+              3.76e-06,
+              3.76e-06
+            ],
+            [
+              3.76e-06,
+              3.76e-06
+            ],
+            [
+              3.76e-06,
+              3.76e-06
+            ],
+            [
+              3.76e-06,
+              3.76e-06
+            ],
+            [
+              3.76e-06,
+              3.76e-06
+            ],
+            [
+              3.76e-06,
+              3.76e-06
+            ]
+          ],
+          "proj": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "holm_tests_per_endpoint": 63,
+        "full_min_pair_mm": 30.2193,
+        "full_min_wall_mm": 20.4633,
+        "w130_full": {
+          "task_time_mean_s": 29.4333,
+          "task_cp": [
+            0.7965,
+            0.999
+          ],
+          "hard_cp": [
+            0.6878,
+            0.9745
+          ],
+          "stagnations": 1,
+          "tier2_solves": 31,
+          "max_slack": 0.072,
+          "collisions": 0,
+          "pair_mm": 30.2193,
+          "wall_mm": 20.4633
+        }
+      },
+      "E": {
+        "cases": 26,
+        "angle_deg": 30.0,
+        "translation_m": [
+          1.7,
+          -0.9
+        ],
+        "equal": true,
+        "differences": {
+          "simulated_time_s": 0.0,
+          "pair_clearance_lower_bound_m": 1.9e-15,
+          "wall_clearance_lower_bound_m": 7.77e-16
+        }
+      },
+      "protocol": {
+        "source": "python_studies_summary.json",
+        "commit": "fd7fa06",
+        "first_seed": 2001,
+        "seed_count": 25,
+        "bootstrap_samples": 20000,
+        "confidence_percent": 95,
+        "total_runs": 2704,
+        "labels": {
+          "full": "RECAP",
+          "local": "RECAP-local",
+          "nonrot": "w/o Non-rot.",
+          "wall": "w/o 4-vert. wall",
+          "support": "w/o Static supp.",
+          "poly": "Poly-CBF",
+          "shared": "Poly-CBF (shared)",
+          "dmpc": "DMPC",
+          "disk": "Disk-HOCBF",
+          "disk_shared": "Disk-HOCBF (shared)",
+          "orca": "NH-ORCA",
+          "proj": "w/o Projection"
+        }
+      },
+      "activation": {
+        "runs": 78,
+        "cycles": 85347,
+        "changed_cycles": 1968,
+        "exact_hold_changes": 1966,
+        "outside_unit_cycles": 1,
+        "invoked": 0,
+        "outside_unit_interval": [
+          1.728,
+          6.4154
+        ]
+      }
+    }
+  },
+  "gazebo_industrial_profiling": {
+    "exp5_physics_and_computational_profile": {
+      "cpp_controller": {
+        "implementation": "Native C++ ROS 2 Node",
+        "evidence_role": "final_confirmation",
+        "eligible_for_final_comparison": true,
+        "p50_latency_ms": 2.8739,
+        "p99_latency_ms": 3.9412,
+        "budget_limit_ms": 20.0,
+        "deadline_miss_rate_percent": 0.0327,
+        "control_frequency_hz": 50.0,
+        "pose_noise_bound_linear_mm": 1.0,
+        "pose_noise_bound_angular_deg": 0.2865,
+        "noisy_passing_success_rate_percent": 100.0
+      },
+      "development_diagnostics": {
+        "results/stage3/native_20261119/diagnostic_exp1_full_actual_v3": {
+          "source_directory": "results/stage3/native_20261119/diagnostic_exp1_full_actual_v3",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": null,
+          "task_complete": true,
+          "completion_time_s": 18.763,
+          "complete_execution_contract_passed": false,
+          "clearance": {
+            "minimum_lower_bound_m": 0.040698176913728165,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 8.0386755,
+              "p99": 22.574511
+            },
+            "warm": {
+              "p50": 6.263041,
+              "p99": 14.958525
+            }
+          }
+        },
+        "results/stage3/native_20261119/diagnostic_exp1_poly_actual_v1": {
+          "source_directory": "results/stage3/native_20261119/diagnostic_exp1_poly_actual_v1",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "poly_cbf_shared_reference_stop_terminal",
+          "plant_model_version": null,
+          "task_complete": true,
+          "completion_time_s": 19.967000000000002,
+          "complete_execution_contract_passed": false,
+          "clearance": {
+            "minimum_lower_bound_m": 0.03129181450775817,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 6.5509355,
+              "p99": 13.398615
+            },
+            "warm": {
+              "p50": 6.472736,
+              "p99": 24.211818
+            }
+          }
+        },
+        "results/stage3/native_20261119/diagnostic_exp1_dmpc_actual_v1": {
+          "source_directory": "results/stage3/native_20261119/diagnostic_exp1_dmpc_actual_v1",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "dmpc_core",
+          "plant_model_version": null,
+          "task_complete": true,
+          "completion_time_s": 17.986,
+          "complete_execution_contract_passed": false,
+          "clearance": {
+            "minimum_lower_bound_m": 0.043820039107007054,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 5.143695,
+              "p99": 122.698248
+            },
+            "warm": {
+              "p50": 6.033044,
+              "p99": 777.698443
+            }
+          }
+        },
+        "results/stage3/gazebo_20261121/main_motor_diagnostic_v1/run": {
+          "source_directory": "results/stage3/gazebo_20261121/main_motor_diagnostic_v1/run",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": true,
+          "completion_time_s": 18.763,
+          "complete_execution_contract_passed": false,
+          "clearance": {
+            "minimum_lower_bound_m": 0.04069817651858941,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 4.420009,
+              "p99": 10.80119
+            },
+            "warm": {
+              "p50": 5.284091,
+              "p99": 10.329151
+            }
+          }
+        },
+        "results/stage3/gazebo_20261121/robust_narrative_cleanup_full/run": {
+          "source_directory": "results/stage3/gazebo_20261121/robust_narrative_cleanup_full/run",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": true,
+          "completion_time_s": 18.763,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.04069817587372371,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 7.3853740000000005,
+              "p99": 12.416035
+            },
+            "warm": {
+              "p50": 6.330634,
+              "p99": 16.972006
+            }
+          }
+        },
+        "results/stage3/gazebo_20261121/robust_tube_full_clean_s8311_v2/run": {
+          "source_directory": "results/stage3/gazebo_20261121/robust_tube_full_clean_s8311_v2/run",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": false,
+          "completion_time_s": null,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.04160933480823865,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 5.665141,
+              "p99": 10.718618
+            },
+            "warm": {
+              "p50": 5.51569,
+              "p99": 14.158892
+            }
+          }
+        },
+        "results/stage3/gazebo_20261121/robust_tube_full_position1mm_s8311/run": {
+          "source_directory": "results/stage3/gazebo_20261121/robust_tube_full_position1mm_s8311/run",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": false,
+          "completion_time_s": null,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.04111955616063181,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 5.1856885,
+              "p99": 7.835857
+            },
+            "warm": {
+              "p50": 5.021338500000001,
+              "p99": 8.79681
+            }
+          }
+        },
+        "results/stage3/gazebo_20261121/physical_age_full_position1mm_s8311/run": {
+          "source_directory": "results/stage3/gazebo_20261121/physical_age_full_position1mm_s8311/run",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": false,
+          "completion_time_s": null,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.04161952647085677,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 5.917555500000001,
+              "p99": 21.270594
+            },
+            "warm": {
+              "p50": 6.210801,
+              "p99": 26.990749
+            }
+          }
+        },
+        "results/stage3/gazebo_20261121/continuation_age_full_position1mm_s8311_r2": {
+          "source_directory": "results/stage3/gazebo_20261121/continuation_age_full_position1mm_s8311_r2",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": false,
+          "completion_time_s": null,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.04161602646852666,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 7.504046000000001,
+              "p99": 14.969566
+            },
+            "warm": {
+              "p50": 7.8450940000000005,
+              "p99": 24.236511
+            },
+            "full_online_chain": {
+              "milliseconds": {
+                "p50": 7.844394,
+                "p95": 15.995415,
+                "p99": 24.233122,
+                "max": 218.053364
+              },
+              "over20ms_fraction": null,
+              "measurements_complete": false
+            }
+          },
+          "drive_residual_summary": {
+            "interval_max": [
+              0.901644,
+              0.438052
+            ],
+            "hold_max": [
+              0.571219,
+              0.240566
+            ]
+          },
+          "parameters": {
+            "seed": 8311,
+            "phase": "development",
+            "rho_m": 0.005,
+            "position_error_m": 0.001,
+            "yaw_error_rad": 0.0,
+            "motor_time_constant_s": 0.02,
+            "disturbance_v_mps2": 1.1,
+            "disturbance_w_radps2": 0.3,
+            "barrier_k2_s_inv": 2.0
+          }
+        },
+        "results/stage3/gazebo_20261121/bounded_gain4_full_clean_s8311_r2/run": {
+          "source_directory": "results/stage3/gazebo_20261121/bounded_gain4_full_clean_s8311_r2/run",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": false,
+          "completion_time_s": null,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.035947708629775685,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 6.8502495,
+              "p99": 12.081261
+            },
+            "warm": {
+              "p50": 6.183955,
+              "p99": 14.609345
+            },
+            "full_online_chain": {
+              "milliseconds": {
+                "p50": 6.185255,
+                "p95": 10.657523,
+                "p99": 14.605195,
+                "max": 84.3171
+              },
+              "over20ms_fraction": 0.002666,
+              "measurements_complete": true
+            }
+          },
+          "drive_residual_summary": {
+            "interval_max": [
+              1.003433,
+              0.534211
+            ],
+            "hold_max": [
+              0.635581,
+              0.301564
+            ]
+          },
+          "parameters": {
+            "seed": 8311,
+            "phase": "development",
+            "rho_m": 0.0,
+            "position_error_m": 0.0,
+            "yaw_error_rad": 0.0,
+            "motor_time_constant_s": 0.02,
+            "disturbance_v_mps2": 1.1,
+            "disturbance_w_radps2": 0.8,
+            "barrier_k2_s_inv": 4.0
+          }
+        },
+        "results/stage3/gazebo_20261121/bounded_gain16_full_clean_s8311_r2/run": {
+          "source_directory": "results/stage3/gazebo_20261121/bounded_gain16_full_clean_s8311_r2/run",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": true,
+          "completion_time_s": 21.562,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.029814964667434524,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 6.136832500000001,
+              "p99": 51.370929
+            },
+            "warm": {
+              "p50": 6.8962405,
+              "p99": 15.491719
+            },
+            "full_online_chain": {
+              "milliseconds": {
+                "p50": 6.884489,
+                "p95": 12.012927,
+                "p99": 15.717896,
+                "max": 77.259626
+              },
+              "over20ms_fraction": 0.001835,
+              "measurements_complete": true
+            }
+          },
+          "drive_residual_summary": {
+            "interval_max": [
+              1.284756,
+              1.536973
+            ],
+            "hold_max": [
+              0.810804,
+              0.851192
+            ]
+          },
+          "parameters": {
+            "seed": 8311,
+            "phase": "development",
+            "rho_m": 0.0,
+            "position_error_m": 0.0,
+            "yaw_error_rad": 0.0,
+            "motor_time_constant_s": 0.02,
+            "disturbance_v_mps2": 1.1,
+            "disturbance_w_radps2": 0.8,
+            "barrier_k2_s_inv": 16.0
+          }
+        },
+        "results/stage3/gazebo_20261121/bounded_increment3_full_clean_s8311/run": {
+          "source_directory": "results/stage3/gazebo_20261121/bounded_increment3_full_clean_s8311/run",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": true,
+          "completion_time_s": 21.470000000000002,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.02857975912878275,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 5.791781500000001,
+              "p99": 9.871612
+            },
+            "warm": {
+              "p50": 6.456373,
+              "p99": 15.590905
+            },
+            "full_online_chain": {
+              "milliseconds": {
+                "p50": 6.452375,
+                "p95": 11.478617,
+                "p99": 15.577556,
+                "max": 29.126843
+              },
+              "over20ms_fraction": 0.004608,
+              "measurements_complete": true
+            }
+          },
+          "drive_residual_summary": {
+            "interval_max": [
+              1.212423,
+              1.010001
+            ],
+            "hold_max": [
+              0.764699,
+              0.564454
+            ]
+          },
+          "parameters": {
+            "seed": 8311,
+            "phase": "development",
+            "rho_m": 0.0,
+            "position_error_m": 0.0,
+            "yaw_error_rad": 0.0,
+            "motor_time_constant_s": 0.02,
+            "disturbance_v_mps2": 1.1,
+            "disturbance_w_radps2": 0.8,
+            "barrier_k2_s_inv": 16.0
+          }
+        },
+        "results/stage3/gazebo_20261121/bounded_increment10_full_clean_s8311/run": {
+          "source_directory": "results/stage3/gazebo_20261121/bounded_increment10_full_clean_s8311/run",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": true,
+          "completion_time_s": 87.762,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.0220869268454068,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 6.091417000000001,
+              "p99": 9.859785
+            },
+            "warm": {
+              "p50": 6.5621185,
+              "p99": 16.309218
+            },
+            "full_online_chain": {
+              "milliseconds": {
+                "p50": 6.559271,
+                "p95": 11.663433,
+                "p99": 16.304708,
+                "max": 237.151203
+              },
+              "over20ms_fraction": 0.004316,
+              "measurements_complete": true
+            }
+          },
+          "drive_residual_summary": {
+            "interval_max": [
+              1.565481,
+              1.35909
+            ],
+            "hold_max": [
+              0.987976,
+              0.865855
+            ]
+          },
+          "parameters": {
+            "seed": 8311,
+            "phase": "development",
+            "rho_m": 0.0,
+            "position_error_m": 0.0,
+            "yaw_error_rad": 0.0,
+            "motor_time_constant_s": 0.02,
+            "disturbance_v_mps2": 1.1,
+            "disturbance_w_radps2": 0.8,
+            "barrier_k2_s_inv": 16.0
+          }
+        },
+        "results/stage3/gazebo_20261121/sampled_wall_clean_s8311": {
+          "source_directory": "results/stage3/gazebo_20261121/sampled_wall_clean_s8311",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": false,
+          "completion_time_s": null,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.022377374506157004,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 5.694256000000001,
+              "p99": 11.024137
+            },
+            "warm": {
+              "p50": 7.226348000000001,
+              "p99": 22.194931
+            },
+            "full_online_chain": {
+              "milliseconds": {
+                "p50": 7.223748,
+                "p95": 14.528902,
+                "p99": 22.189853,
+                "max": 190.691234
+              },
+              "over20ms_fraction": 0.016663,
+              "measurements_complete": true
+            }
+          },
+          "termination": "task_timeout",
+          "independent_audits": {
+            "audit_stage3_swept.py": "passed",
+            "audit_stage3_run.py": "timeout",
+            "validate_stage3_physics.py": "timeout"
+          },
+          "drive_residual_summary": {
+            "interval_max": [
+              0.799661,
+              1.634714
+            ],
+            "hold_max": [
+              0.501642,
+              0.908091
+            ]
+          },
+          "parameters": {
+            "seed": 8311,
+            "phase": "development",
+            "rho_m": 0.0,
+            "position_error_m": 0.0,
+            "yaw_error_rad": 0.0,
+            "motor_time_constant_s": 0.02,
+            "disturbance_v_mps2": 1.1,
+            "disturbance_w_radps2": 0.8,
+            "barrier_k2_s_inv": 2.0,
+            "circulation": true,
+            "sampled_wall_braking": true
+          }
+        },
+        "results/stage3/gazebo_20261121/angular_slew_clean_s8312": {
+          "source_directory": "results/stage3/gazebo_20261121/angular_slew_clean_s8312",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": false,
+          "completion_time_s": null,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.02153621989822284,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 8.3455185,
+              "p99": 16.669571
+            },
+            "warm": {
+              "p50": 8.166873,
+              "p99": 21.680518
+            },
+            "full_online_chain": {
+              "milliseconds": {
+                "p50": 8.166873,
+                "p95": 15.119352,
+                "p99": 21.661218,
+                "max": 105.25186
+              },
+              "over20ms_fraction": 0.015552,
+              "measurements_complete": true
+            }
+          },
+          "termination": "task_timeout_stalled",
+          "independent_audits": {},
+          "drive_residual_summary": {
+            "interval_max": [
+              1.542592,
+              0.479698
+            ],
+            "hold_max": [
+              0.973818,
+              0.363562
+            ]
+          },
+          "parameters": {
+            "seed": 8312,
+            "phase": "development",
+            "rho_m": 0.0,
+            "position_error_m": 0.0,
+            "yaw_error_rad": 0.0,
+            "motor_time_constant_s": 0.02,
+            "disturbance_v_mps2": 1.1,
+            "disturbance_w_radps2": 0.8,
+            "barrier_k2_s_inv": 2.0,
+            "circulation": true,
+            "sampled_wall_braking": true,
+            "angular_slew_limit_radps2": 0.3
+          }
+        },
+        "results/stage3/gazebo_20261121/dual_slew_clean_s8313_physical": {
+          "source_directory": "results/stage3/gazebo_20261121/dual_slew_clean_s8313_physical",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": false,
+          "completion_time_s": null,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.022191337401029222,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 7.3945680000000005,
+              "p99": 16.109734
+            },
+            "warm": {
+              "p50": 7.676824000000001,
+              "p99": 18.941092
+            },
+            "full_online_chain": {
+              "milliseconds": {
+                "p50": 7.66667,
+                "p95": 15.041374,
+                "p99": 18.902197,
+                "max": 33.035106
+              },
+              "over20ms_fraction": null,
+              "measurements_complete": false
+            }
+          },
+          "termination": "task_timeout_stalled",
+          "independent_audits": {},
+          "drive_residual_summary": {
+            "interval_max": [
+              0.424668,
+              0.426507
+            ],
+            "hold_max": [
+              0.271788,
+              0.29447
+            ]
+          },
+          "parameters": {
+            "seed": 8313,
+            "phase": "development",
+            "rho_m": 0.0,
+            "position_error_m": 0.0,
+            "yaw_error_rad": 0.0,
+            "motor_time_constant_s": 0.02,
+            "disturbance_v_mps2": 1.1,
+            "disturbance_w_radps2": 0.8,
+            "barrier_k2_s_inv": 2.0,
+            "circulation": true,
+            "sampled_wall_braking": true,
+            "angular_slew_limit_radps2": 0.3,
+            "linear_slew_limit_mps2": 0.3
+          }
+        },
+        "results/stage3/gazebo_20261122/straight_lanes_clean_s8313_physical": {
+          "source_directory": "results/stage3/gazebo_20261122/straight_lanes_clean_s8313_physical",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": false,
+          "completion_time_s": null,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": -0.00017279889181251183,
+            "declared_20mm_passed": false
+          },
+          "timing": {
+            "cold": {
+              "p50": 9.4414455,
+              "p99": 25.563226
+            },
+            "warm": {
+              "p50": 6.5694115,
+              "p99": 16.204189
+            },
+            "full_online_chain": {
+              "milliseconds": {
+                "p50": 6.569813,
+                "p95": 11.609258,
+                "p99": 16.227279,
+                "max": 88.15377
+              },
+              "over20ms_fraction": null,
+              "measurements_complete": false
+            }
+          },
+          "termination": "actual_physical_fault",
+          "independent_audits": {},
+          "drive_residual_summary": {
+            "interval_max": [
+              0.381516,
+              0.837791
+            ],
+            "hold_max": [
+              0.243064,
+              0.804574
+            ]
+          },
+          "parameters": {
+            "seed": 8313,
+            "phase": "development",
+            "rho_m": 0.0,
+            "position_error_m": 0.0,
+            "yaw_error_rad": 0.0,
+            "motor_time_constant_s": 0.02,
+            "disturbance_v_mps2": 1.1,
+            "disturbance_w_radps2": 0.8,
+            "barrier_k2_s_inv": 2.0,
+            "circulation": true,
+            "sampled_wall_braking": true,
+            "angular_slew_limit_radps2": 0.3,
+            "linear_slew_limit_mps2": 0.3
+          }
+        },
+        "results/stage3/gazebo_20261122/slew_capture/clean_s8313_physical": {
+          "source_directory": "results/stage3/gazebo_20261122/slew_capture/clean_s8313_physical",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": true,
+          "completion_time_s": 19.005000000000003,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.04399042368338762,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 5.201608,
+              "p99": 7.490536
+            },
+            "warm": {
+              "p50": 5.9421100000000004,
+              "p99": 12.409384
+            },
+            "full_online_chain": {
+              "milliseconds": {
+                "p50": 5.913309,
+                "p95": 9.714976,
+                "p99": 12.397564,
+                "max": 18.889931
+              },
+              "over20ms_fraction": 0.0,
+              "measurements_complete": true
+            }
+          },
+          "termination": "actual_original_goal_complete",
+          "independent_audits": {},
+          "physical_goal_complete": true,
+          "native_task_complete": true,
+          "normal_task_complete": true,
+          "native_completion_time_s": 19.02,
+          "drive_residual_summary": {
+            "interval_max": [
+              0.412948,
+              0.033941
+            ],
+            "hold_max": [
+              0.264019,
+              0.027669
+            ]
+          },
+          "parameters": {
+            "seed": 8313,
+            "phase": "development",
+            "rho_m": 0.0,
+            "position_error_m": 0.0,
+            "yaw_error_rad": 0.0,
+            "motor_time_constant_s": 0.02,
+            "disturbance_v_mps2": 1.1,
+            "disturbance_w_radps2": 0.8,
+            "barrier_k2_s_inv": 2.0,
+            "circulation": true,
+            "sampled_wall_braking": true,
+            "preserve_straight_lane_separation": true,
+            "slew_aware_capture": true,
+            "capture_floor_v_mps": 0.1,
+            "capture_floor_w_radps": 0.05100000000000001,
+            "angular_slew_limit_radps2": 0.3,
+            "linear_slew_limit_mps2": 0.3
+          }
+        },
+        "results/stage3/gazebo_20261122/clean_compare/full_s8314_physical": {
+          "source_directory": "results/stage3/gazebo_20261122/clean_compare/full_s8314_physical",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "full_local_static_core",
+          "plant_model_version": 1,
+          "task_complete": true,
+          "completion_time_s": 19.005000000000003,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.043990424141959625,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 6.190688000000001,
+              "p99": 8.294793
+            },
+            "warm": {
+              "p50": 5.5185889999999995,
+              "p99": 12.267126
+            },
+            "full_online_chain": {
+              "milliseconds": {
+                "p50": 5.518989,
+                "p95": 9.320282,
+                "p99": 12.264816,
+                "max": 25.10145
+              },
+              "over20ms_fraction": 0.001041,
+              "measurements_complete": true
+            }
+          },
+          "termination": "actual_original_goal_complete",
+          "independent_audits": {},
+          "physical_goal_complete": true,
+          "native_task_complete": true,
+          "normal_task_complete": true,
+          "native_completion_time_s": 19.02,
+          "drive_residual_summary": {
+            "interval_max": [
+              0.412948,
+              0.033942
+            ],
+            "hold_max": [
+              0.264019,
+              0.027669
+            ]
+          },
+          "parameters": {
+            "seed": 8314,
+            "phase": "development",
+            "rho_m": 0.0,
+            "position_error_m": 0.0,
+            "yaw_error_rad": 0.0,
+            "motor_time_constant_s": 0.02,
+            "disturbance_v_mps2": 1.1,
+            "disturbance_w_radps2": 0.8,
+            "barrier_k2_s_inv": 2.0,
+            "circulation": true,
+            "sampled_wall_braking": true,
+            "preserve_straight_lane_separation": true,
+            "slew_aware_capture": true,
+            "capture_floor_v_mps": 0.1,
+            "capture_floor_w_radps": 0.05100000000000001,
+            "angular_slew_limit_radps2": 0.3,
+            "linear_slew_limit_mps2": 0.3
+          }
+        },
+        "results/stage3/gazebo_20261122/clean_compare/poly_s8314_physical": {
+          "source_directory": "results/stage3/gazebo_20261122/clean_compare/poly_s8314_physical",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "poly_cbf_shared_reference_stop_terminal",
+          "plant_model_version": 1,
+          "task_complete": true,
+          "completion_time_s": 20.587,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.03129347902495895,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 4.625343500000001,
+              "p99": 5.704227
+            },
+            "warm": {
+              "p50": 5.3376920000000005,
+              "p99": 13.597284
+            },
+            "full_online_chain": {
+              "milliseconds": {
+                "p50": 5.315192,
+                "p95": 9.367986,
+                "p99": 13.585554,
+                "max": 20.86757
+              },
+              "over20ms_fraction": 0.000941,
+              "measurements_complete": true
+            }
+          },
+          "termination": "actual_original_goal_complete",
+          "independent_audits": {},
+          "physical_goal_complete": true,
+          "native_task_complete": true,
+          "normal_task_complete": true,
+          "native_completion_time_s": 20.6,
+          "drive_residual_summary": {
+            "interval_max": [
+              0.412948,
+              0.256539
+            ],
+            "hold_max": [
+              0.264019,
+              0.243356
+            ]
+          },
+          "parameters": {
+            "seed": 8314,
+            "phase": "development",
+            "rho_m": 0.0,
+            "position_error_m": 0.0,
+            "yaw_error_rad": 0.0,
+            "motor_time_constant_s": 0.02,
+            "disturbance_v_mps2": 1.1,
+            "disturbance_w_radps2": 0.8,
+            "barrier_k2_s_inv": 2.0,
+            "circulation": true,
+            "slew_aware_capture": true,
+            "capture_floor_v_mps": 0.1,
+            "capture_floor_w_radps": 0.05100000000000001,
+            "angular_slew_limit_radps2": 0.3,
+            "linear_slew_limit_mps2": 0.3
+          }
+        },
+        "results/stage3/gazebo_20261122/clean_compare/dmpc_s8314_physical_v4": {
+          "source_directory": "results/stage3/gazebo_20261122/clean_compare/dmpc_s8314_physical_v4",
+          "evidence_role": "development_diagnostic",
+          "eligible_for_final_comparison": false,
+          "method": "dmpc_core",
+          "plant_model_version": 1,
+          "task_complete": true,
+          "completion_time_s": 18.215,
+          "complete_execution_contract_passed": null,
+          "clearance": {
+            "minimum_lower_bound_m": 0.04403843489216307,
+            "declared_20mm_passed": true
+          },
+          "timing": {
+            "cold": {
+              "p50": 5.617093000000001,
+              "p99": 82.476108
+            },
+            "warm": {
+              "p50": 5.2873465,
+              "p99": 249.925362
+            },
+            "full_online_chain": {
+              "milliseconds": {
+                "p50": 5.287346,
+                "p95": 60.746161,
+                "p99": 245.133574,
+                "max": 534.975642
+              },
+              "over20ms_fraction": 0.192144,
+              "measurements_complete": true
+            }
+          },
+          "termination": "actual_original_goal_complete",
+          "independent_audits": {},
+          "physical_goal_complete": true,
+          "native_task_complete": true,
+          "normal_task_complete": true,
+          "native_completion_time_s": 18.46,
+          "dmpc_replanning": {
+            "period_s": 0.1,
+            "single_car_ocp_ms": {
+              "0": {
+                "p50": 25.390445,
+                "p95": 108.48389499999999,
+                "p99": 305.80611999999974,
+                "max": 386.72203
+              },
+              "1": {
+                "p50": 23.286566,
+                "p95": 116.03224,
+                "p99": 317.59288139999984,
+                "max": 336.205139
+              }
+            },
+            "native_round_ms": {
+              "p50": 48.051012,
+              "p95": 238.85702179999973,
+              "p99": 445.4289612800002,
+              "max": 530.6131859999999
+            },
+            "native_round_over_period_fraction": 0.06878306878306878,
+            "full_replanning_chain_ms": {
+              "p50": 53.229559,
+              "p99": 449.72881816000023,
+              "max": 534.975642
+            },
+            "full_replanning_chain_over_period_fraction": 0.06878306878306878,
+            "scope": "all recorded native replan rounds; common source to fleet publication for full chain"
+          },
+          "drive_residual_summary": {
+            "interval_max": [
+              0.410815,
+              0.031867
+            ],
+            "hold_max": [
+              0.261984,
+              0.028253
+            ]
+          },
+          "parameters": {
+            "seed": 8314,
+            "phase": "development",
+            "rho_m": 0.0,
+            "position_error_m": 0.0,
+            "yaw_error_rad": 0.0,
+            "motor_time_constant_s": 0.02,
+            "disturbance_v_mps2": 1.1,
+            "disturbance_w_radps2": 0.8,
+            "barrier_k2_s_inv": 2.0,
+            "circulation": true,
+            "slew_aware_capture": true,
+            "capture_floor_v_mps": 0.1,
+            "capture_floor_w_radps": 0.05100000000000001,
+            "angular_slew_limit_radps2": 0.3,
+            "linear_slew_limit_mps2": 0.3
+          }
+        }
+      },
+      "actuator_calibration": {
+        "results/stage3/gazebo_20261121/c01_fit_runs_v2/run_index.json": {
+          "source_index": "results/stage3/gazebo_20261121/c01_fit_runs_v2/run_index.json",
+          "phase": "fit",
+          "complete": false,
+          "evidence_role": "actuator_phase_calibration",
+          "main_task_acceptance": false,
+          "summary": {
+            "attempted_profiles": 1,
+            "valid_physical_profiles": 0,
+            "maximum_sample_NET_error": null
+          }
+        },
+        "results/stage3/gazebo_20261121/c01_fit_runs_v3/run_index.json": {
+          "source_index": "results/stage3/gazebo_20261121/c01_fit_runs_v3/run_index.json",
+          "phase": "fit",
+          "complete": false,
+          "evidence_role": "actuator_phase_calibration",
+          "main_task_acceptance": false,
+          "summary": {
+            "attempted_profiles": 1,
+            "valid_physical_profiles": 0,
+            "maximum_sample_NET_error": null
+          }
+        },
+        "results/stage3/gazebo_20261121/c01_fit_runs_v4/run_index.json": {
+          "source_index": "results/stage3/gazebo_20261121/c01_fit_runs_v4/run_index.json",
+          "phase": "fit",
+          "complete": true,
+          "evidence_role": "actuator_phase_calibration",
+          "main_task_acceptance": false,
+          "summary": {
+            "attempted_profiles": 72,
+            "valid_physical_profiles": 72,
+            "maximum_sample_NET_error": [
+              0.07934966028747495,
+              0.048376103886928756
+            ]
+          }
+        },
+        "results/stage3/gazebo_20261121/c01_fit_runs/run_index.json": {
+          "source_index": "results/stage3/gazebo_20261121/c01_fit_runs/run_index.json",
+          "phase": "fit",
+          "complete": false,
+          "evidence_role": "actuator_phase_calibration",
+          "main_task_acceptance": false,
+          "summary": {
+            "attempted_profiles": 1,
+            "valid_physical_profiles": 0,
+            "maximum_sample_NET_error": null
+          }
+        },
+        "results/stage3/gazebo_20261121/c01_confirm_runs/run_index.json": {
+          "source_index": "results/stage3/gazebo_20261121/c01_confirm_runs/run_index.json",
+          "phase": "confirm",
+          "complete": false,
+          "evidence_role": "actuator_phase_calibration",
+          "main_task_acceptance": false,
+          "summary": {
+            "attempted_profiles": 8,
+            "valid_physical_profiles": 7,
+            "maximum_sample_NET_error": [
+              0.07934965207364737,
+              0.00958470674673984
+            ]
+          }
+        },
+        "results/stage3/gazebo_20261121/c01_confirm_runs_v2/run_index.json": {
+          "source_index": "results/stage3/gazebo_20261121/c01_confirm_runs_v2/run_index.json",
+          "phase": "confirm",
+          "complete": true,
+          "evidence_role": "actuator_phase_calibration",
+          "main_task_acceptance": false,
+          "summary": {
+            "attempted_profiles": 72,
+            "valid_physical_profiles": 72,
+            "maximum_sample_NET_error": [
+              0.0793496602874677,
+              0.04837571638946288
+            ]
+          }
+        },
+        "results/stage3/gazebo_20261121/c01_post_c02_runs/run_index.json": {
+          "source_index": "results/stage3/gazebo_20261121/c01_post_c02_runs/run_index.json",
+          "phase": "fit",
+          "complete": true,
+          "evidence_role": "actuator_phase_calibration",
+          "main_task_acceptance": false,
+          "summary": {
+            "attempted_profiles": 1,
+            "valid_physical_profiles": 1,
+            "maximum_sample_NET_error": [
+              0.020005670303162224,
+              0.00011707956847062834
+            ]
+          }
+        }
+      },
+      "actuator_phase_confirmation": {
+        "source_report": "results/stage3/gazebo_20261121/c01_phase_confirmation/phase_confirmation.json",
+        "schema_version": 1,
+        "scope": "C01_independent_phase_confirmation",
+        "passed": true,
+        "fit_model": "actuator_phase_model/phase_model.json",
+        "plant_model_version": 1,
+        "configuration_manifest": "actuator_phase_model/manifest.json",
+        "run_index": "actuator_phase_model/run_index.json",
+        "fit_seeds": [
+          3111,
+          3112,
+          3113
+        ],
+        "confirmation_seeds": [
+          5111,
+          5112,
+          5113
+        ],
+        "fit_profiles": 72,
+        "confirmed_profiles": 72,
+        "independent_gain_supported": false,
+        "pointwise_supported": false,
+        "finite_supported": false,
+        "original_history_committed": false,
+        "main_task_acceptance": false
+      },
+      "actuator_execution_diagnostics": {
+        "results/stage3/gazebo_20261121/main_motor_diagnostic_v1/run": {
+          "source_report": "results/stage3/gazebo_20261121/main_motor_diagnostic_v1/motor_execution_audit_v2.json",
+          "scope": "MAIN_motor_law_and_interval_mean_residual_diagnostic",
+          "plant_model_version": 1,
+          "eligible_for_execution_qualification": false,
+          "eligible_for_final_comparison": false,
+          "measured_net_residual_mean": null,
+          "units": {
+            "acceleration": [
+              "m/s²",
+              "rad/s²"
+            ],
+            "speed": [
+              "m/s",
+              "rad/s"
+            ],
+            "torque": "Nm"
+          }
+        },
+        "results/stage3/gazebo_20261121/sampled_wall_clean_s8311": {
+          "source_report": "results/stage3/gazebo_20261121/sampled_wall_motor_model_audit.json",
+          "scope": "MAIN_motor_law_and_interval_mean_residual_diagnostic",
+          "plant_model_version": 1,
+          "eligible_for_execution_qualification": false,
+          "eligible_for_final_comparison": false,
+          "measured_net_residual_mean": null,
+          "units": {
+            "acceleration": [
+              "m/s²",
+              "rad/s²"
+            ],
+            "speed": [
+              "m/s",
+              "rad/s"
+            ],
+            "torque": "Nm"
+          },
+          "measurements": {
+            "known_motor_deviation_max": [
+              0.8210249975204459,
+              1.9653088543785895
+            ],
+            "interval_mean_plant_residual_max": [
+              0.023421667419024295,
+              0.5213115015824838
+            ],
+            "source_prediction_NET_error_max": [
+              0.02246167414390554,
+              0.5204729342419064
+            ],
+            "source_prediction_speed_error_max": [
+              0.00041550622937947326,
+              0.009892965943177873
+            ]
+          },
+          "model_replay_passed": true
+        },
+        "results/stage3/gazebo_20261121/angular_slew_clean_s8312": {
+          "source_report": "results/stage3/gazebo_20261121/angular_slew_motor_model_audit.json",
+          "scope": "MAIN_motor_law_and_interval_mean_residual_diagnostic",
+          "plant_model_version": 1,
+          "eligible_for_execution_qualification": false,
+          "eligible_for_final_comparison": false,
+          "measured_net_residual_mean": null,
+          "units": {
+            "acceleration": [
+              "m/s²",
+              "rad/s²"
+            ],
+            "speed": [
+              "m/s",
+              "rad/s"
+            ],
+            "torque": "Nm"
+          },
+          "measurements": {
+            "known_motor_deviation_max": [
+              1.5453386118535608,
+              0.4510576993407021
+            ],
+            "interval_mean_plant_residual_max": [
+              0.03458969707683557,
+              0.39410254049688764
+            ],
+            "source_prediction_NET_error_max": [
+              0.034521265528943745,
+              0.39301655331675583
+            ],
+            "source_prediction_speed_error_max": [
+              0.0005962302652402218,
+              0.007484822255224677
+            ]
+          },
+          "model_replay_passed": true,
+          "angular_slew": {
+            "declared_step_limit_radps2": 0.3,
+            "maximum_request_change_radps2": 0.30000000000000004,
+            "passed": true
+          }
+        },
+        "results/stage3/gazebo_20261121/dual_slew_clean_s8313_physical": {
+          "source_report": "results/stage3/gazebo_20261121/dual_slew_motor_audit.json",
+          "scope": "MAIN_motor_law_and_interval_mean_residual_diagnostic",
+          "plant_model_version": 1,
+          "eligible_for_execution_qualification": false,
+          "eligible_for_final_comparison": false,
+          "measured_net_residual_mean": null,
+          "units": {
+            "acceleration": [
+              "m/s²",
+              "rad/s²"
+            ],
+            "speed": [
+              "m/s",
+              "rad/s"
+            ],
+            "torque": "Nm"
+          },
+          "measurements": {
+            "known_motor_deviation_max": [
+              0.4023735773741519,
+              0.441993614467572
+            ],
+            "interval_mean_plant_residual_max": [
+              0.03405080205398603,
+              0.3663959774724204
+            ],
+            "source_prediction_NET_error_max": [
+              0.031912010010537006,
+              0.3660766460344833
+            ],
+            "source_prediction_speed_error_max": [
+              0.0005042908862097854,
+              0.0069545090340200205
+            ]
+          },
+          "model_replay_passed": true,
+          "angular_slew": {
+            "declared_step_limit_radps2": 0.3,
+            "maximum_request_change_radps2": 0.30000000000000004,
+            "passed": true
+          },
+          "linear_slew": {
+            "declared_step_limit_mps2": 0.3,
+            "maximum_request_change_mps2": 0.30000000000000004,
+            "passed": true
+          }
+        },
+        "results/stage3/gazebo_20261122/straight_lanes_clean_s8313_physical": {
+          "source_report": "results/stage3/gazebo_20261122/straight_lanes_motor_audit.json",
+          "scope": "MAIN_motor_law_and_interval_mean_residual_diagnostic",
+          "plant_model_version": 1,
+          "eligible_for_execution_qualification": false,
+          "eligible_for_final_comparison": false,
+          "measured_net_residual_mean": null,
+          "units": {
+            "acceleration": [
+              "m/s²",
+              "rad/s²"
+            ],
+            "speed": [
+              "m/s",
+              "rad/s"
+            ],
+            "torque": "Nm"
+          },
+          "measurements": {
+            "known_motor_deviation_max": [
+              0.375332376693317,
+              0.5360166773817394
+            ],
+            "interval_mean_plant_residual_max": [
+              0.020876439613065956,
+              0.9281223596288317
+            ],
+            "source_prediction_NET_error_max": [
+              0.020785104941853483,
+              0.9278122002765211
+            ],
+            "source_prediction_speed_error_max": [
+              0.00038995587133477255,
+              0.017739041570844827
+            ]
+          },
+          "model_replay_passed": true,
+          "angular_slew": {
+            "declared_step_limit_radps2": 0.3,
+            "maximum_request_change_radps2": 0.3000000000000001,
+            "passed": true
+          },
+          "linear_slew": {
+            "declared_step_limit_mps2": 0.3,
+            "maximum_request_change_mps2": 0.30000000000000004,
+            "passed": true
+          }
+        },
+        "results/stage3/gazebo_20261122/slew_capture/clean_s8313_physical": {
+          "source_report": "results/stage3/gazebo_20261122/slew_capture/motor_audit.json",
+          "scope": "MAIN_motor_law_and_interval_mean_residual_diagnostic",
+          "plant_model_version": 1,
+          "eligible_for_execution_qualification": false,
+          "eligible_for_final_comparison": false,
+          "measured_net_residual_mean": null,
+          "units": {
+            "acceleration": [
+              "m/s²",
+              "rad/s²"
+            ],
+            "speed": [
+              "m/s",
+              "rad/s"
+            ],
+            "torque": "Nm"
+          },
+          "measurements": {
+            "known_motor_deviation_max": [
+              0.405565673796259,
+              0.03212166416190757
+            ],
+            "interval_mean_plant_residual_max": [
+              0.024572370407019206,
+              0.038405246323311854
+            ],
+            "source_prediction_NET_error_max": [
+              0.024417714547980363,
+              0.03743999183853222
+            ],
+            "source_prediction_speed_error_max": [
+              0.0004664832176913686,
+              0.0006835408891026748
+            ]
+          },
+          "model_replay_passed": true,
+          "angular_slew": {
+            "declared_step_limit_radps2": 0.3,
+            "maximum_request_change_radps2": 0.02870159724642896,
+            "passed": true
+          },
+          "linear_slew": {
+            "declared_step_limit_mps2": 0.3,
+            "maximum_request_change_mps2": 0.30000000000000004,
+            "passed": true
+          }
+        },
+        "results/stage3/gazebo_20261122/clean_compare/full_s8314_physical": {
+          "source_report": "results/stage3/gazebo_20261122/clean_compare/full_s8314_motor_audit.json",
+          "scope": "MAIN_motor_law_and_interval_mean_residual_diagnostic",
+          "plant_model_version": 1,
+          "eligible_for_execution_qualification": false,
+          "eligible_for_final_comparison": false,
+          "measured_net_residual_mean": null,
+          "units": {
+            "acceleration": [
+              "m/s²",
+              "rad/s²"
+            ],
+            "speed": [
+              "m/s",
+              "rad/s"
+            ],
+            "torque": "Nm"
+          },
+          "measurements": {
+            "known_motor_deviation_max": [
+              0.40556567379635117,
+              0.032121519261120134
+            ],
+            "interval_mean_plant_residual_max": [
+              0.02457237027330128,
+              0.03840528174611802
+            ],
+            "source_prediction_NET_error_max": [
+              0.024417714419765923,
+              0.037440026167272454
+            ],
+            "source_prediction_speed_error_max": [
+              0.00046648321443908125,
+              0.0006835397013672181
+            ]
+          },
+          "model_replay_passed": true,
+          "angular_slew": {
+            "declared_step_limit_radps2": 0.3,
+            "maximum_request_change_radps2": 0.028701858555339806,
+            "passed": true
+          },
+          "linear_slew": {
+            "declared_step_limit_mps2": 0.3,
+            "maximum_request_change_mps2": 0.30000000000000004,
+            "passed": true
+          }
+        },
+        "results/stage3/gazebo_20261122/clean_compare/poly_s8314_physical": {
+          "source_report": "results/stage3/gazebo_20261122/clean_compare/poly_s8314_motor_audit.json",
+          "scope": "MAIN_motor_law_and_interval_mean_residual_diagnostic",
+          "plant_model_version": 1,
+          "eligible_for_execution_qualification": false,
+          "eligible_for_final_comparison": false,
+          "measured_net_residual_mean": null,
+          "units": {
+            "acceleration": [
+              "m/s²",
+              "rad/s²"
+            ],
+            "speed": [
+              "m/s",
+              "rad/s"
+            ],
+            "torque": "Nm"
+          },
+          "measurements": {
+            "known_motor_deviation_max": [
+              0.405536647387794,
+              0.3450782426994669
+            ],
+            "interval_mean_plant_residual_max": [
+              0.024572370163551516,
+              0.29400718144084653
+            ],
+            "source_prediction_NET_error_max": [
+              0.02441771430728612,
+              0.29274145379438665
+            ],
+            "source_prediction_speed_error_max": [
+              0.0004664832117365833,
+              0.005617454555273335
+            ]
+          },
+          "model_replay_passed": true,
+          "angular_slew": {
+            "declared_step_limit_radps2": 0.3,
+            "maximum_request_change_radps2": 0.3,
+            "passed": true
+          },
+          "linear_slew": {
+            "declared_step_limit_mps2": 0.3,
+            "maximum_request_change_mps2": 0.30000000000000004,
+            "passed": true
+          }
+        },
+        "results/stage3/gazebo_20261122/clean_compare/dmpc_s8314_physical_v4": {
+          "source_report": "results/stage3/gazebo_20261122/clean_compare/dmpc_s8314_v4_motor_audit.json",
+          "scope": "MAIN_motor_law_and_interval_mean_residual_diagnostic",
+          "plant_model_version": 1,
+          "eligible_for_execution_qualification": false,
+          "eligible_for_final_comparison": false,
+          "measured_net_residual_mean": null,
+          "units": {
+            "acceleration": [
+              "m/s²",
+              "rad/s²"
+            ],
+            "speed": [
+              "m/s",
+              "rad/s"
+            ],
+            "torque": "Nm"
+          },
+          "measurements": {
+            "known_motor_deviation_max": [
+              0.40732672771454054,
+              0.020463200612871418
+            ],
+            "interval_mean_plant_residual_max": [
+              0.024170784750162433,
+              0.02542736598052428
+            ],
+            "source_prediction_NET_error_max": [
+              0.023879417521147417,
+              0.025266051577749186
+            ],
+            "source_prediction_speed_error_max": [
+              0.00046585446358451965,
+              0.0004637589165450306
+            ]
+          },
+          "model_replay_passed": true,
+          "angular_slew": {
+            "declared_step_limit_radps2": 0.3,
+            "maximum_request_change_radps2": 0.01928241878084381,
+            "passed": true
+          },
+          "linear_slew": {
+            "declared_step_limit_mps2": 0.3,
+            "maximum_request_change_mps2": 0.30000000000000004,
+            "passed": true
+          }
+        }
+      },
+      "actuator_warm_calibration": {
+        "results/stage3/gazebo_20261121/c02_commission_runs/run_index.json": {
+          "source_index": "results/stage3/gazebo_20261121/c02_commission_runs/run_index.json",
+          "phase": "fit",
+          "complete": true,
+          "evidence_role": "actuator_warm_characterization",
+          "main_task_acceptance": false,
+          "summary": {
+            "attempted_profiles": 4,
+            "valid_physical_profiles": 4,
+            "maximum_sample_NET_error": [
+              0.09185198856261272,
+              0.00041748077912198814
+            ]
+          }
+        },
+        "results/stage3/gazebo_20261121/c02_remaining_runs/run_index.json": {
+          "source_index": "results/stage3/gazebo_20261121/c02_remaining_runs/run_index.json",
+          "phase": "fit",
+          "complete": false,
+          "evidence_role": "actuator_warm_characterization",
+          "main_task_acceptance": false,
+          "summary": {
+            "attempted_profiles": 69,
+            "valid_physical_profiles": 68,
+            "maximum_sample_NET_error": [
+              0.09185199432432153,
+              0.03687176266444189
+            ]
+          }
+        },
+        "results/stage3/gazebo_20261121/c02_session_repair_runs/run_index.json": {
+          "source_index": "results/stage3/gazebo_20261121/c02_session_repair_runs/run_index.json",
+          "phase": "fit",
+          "complete": true,
+          "evidence_role": "actuator_warm_characterization",
+          "main_task_acceptance": false,
+          "summary": {
+            "attempted_profiles": 24,
+            "valid_physical_profiles": 24,
+            "maximum_sample_NET_error": [
+              0.09185199432443776,
+              0.03687176112410242
+            ]
+          }
+        }
+      },
+      "actuator_warm_fit_summary": {
+        "source_report": "results/stage3/gazebo_20261121/c02_fit_summary.json",
+        "schema_version": 1,
+        "scope": "C02_fixed_fit_characterization_summary",
+        "complete": true,
+        "expected_profiles": 96,
+        "accepted_profiles": 96,
+        "attempted_profiles": 97,
+        "failed_attempts": 1,
+        "source_indices": [
+          "results/stage3/gazebo_20261121/c02_commission_runs/run_index.json",
+          "results/stage3/gazebo_20261121/c02_remaining_runs/run_index.json",
+          "results/stage3/gazebo_20261121/c02_session_repair_runs/run_index.json"
+        ],
+        "plant_model_versions": [
+          1
+        ],
+        "fit_seeds": [
+          6211,
+          6212,
+          6213
+        ],
+        "missing_profiles": [],
+        "main_task_acceptance": false,
+        "pointwise_supported": false,
+        "independent_gain_supported": false,
+        "finite_supported": false,
+        "original_history_committed": false
+      }
+    }
+  },
+  "schema_version": 2,
+  "publication_status": {
+    "final_confirmation_complete": true,
+    "gazebo_final_comparison_available": true,
+    "protocol_reference": "protocols/stage_c_e1_protocol.json"
+  },
+  "python_benchmark_evidence_role": "frozen_confirmation_and_separate_historical_summary",
+  "data_storage_policy": {
+    "paper_data": "aggregate_measurements_configuration_and_source_indices",
+    "raw_data_directory": "results/stage3",
+    "raw_logs_compression": "gzip_lossless",
+    "archive_indices": [
+      "results/stage3/gazebo_20261121/log_archive_index.jsonl",
+      "results/stage3/gazebo_20261121/log_archive_index_v2.jsonl",
+      "results/stage3/gazebo_20261121/sampled_wall_clean_archive_index.jsonl",
+      "results/stage3/gazebo_20261121/angular_slew_archive_index.jsonl"
+    ]
+  },
+  "native_core_scalability": {
+    "source": "native_scalability_summary.json",
+    "commit": "fd7fa06",
+    "total_steps": 3000,
+    "warmup_steps": 10,
+    "braked_steps": 0,
+    "groups": {
+      "2": {
+        "steady": {
+          "step_ms": [
+            0.3338,
+            0.5658,
+            0.7038
+          ],
+          "step_per_robot_ms": [
+            0.1669,
+            0.2829,
+            0.3519
+          ],
+          "geometry_ms": [
+            0.0246,
+            0.0479,
+            0.0851
+          ],
+          "constraints_ms": [
+            0.2967,
+            0.5057,
+            0.6087
+          ],
+          "responsibility_ms": [
+            0.0024,
+            0.0045,
+            0.0173
+          ],
+          "qp_ms": [
+            0.003,
+            0.0075,
+            0.0152
+          ],
+          "qualification_ms": [
+            0.0022,
+            0.004,
+            0.029
+          ]
+        },
+        "first_step_ms": [
+          0.656,
+          0.7788,
+          0.7813
+        ],
+        "pair_m": 0.8953,
+        "wall_m": 0.7091,
+        "active_pairs": 1,
+        "steady_samples": 720
+      },
+      "4": {
+        "steady": {
+          "step_ms": [
+            0.7929,
+            1.2527,
+            2.4096
+          ],
+          "step_per_robot_ms": [
+            0.1982,
+            0.3132,
+            0.6024
+          ],
+          "geometry_ms": [
+            0.0563,
+            0.0953,
+            1.6048
+          ],
+          "constraints_ms": [
+            0.6943,
+            1.0786,
+            1.4198
+          ],
+          "responsibility_ms": [
+            0.0146,
+            0.028,
+            0.0685
+          ],
+          "qp_ms": [
+            0.013,
+            0.0283,
+            0.0596
+          ],
+          "qualification_ms": [
+            0.006,
+            0.0114,
+            0.0181
+          ]
+        },
+        "first_step_ms": [
+          0.8889,
+          0.9504,
+          0.9516
+        ],
+        "pair_m": 0.6981,
+        "wall_m": 0.5551,
+        "active_pairs": 6,
+        "steady_samples": 720
+      },
+      "6": {
+        "steady": {
+          "step_ms": [
+            1.3936,
+            2.3652,
+            2.8208
+          ],
+          "step_per_robot_ms": [
+            0.2323,
+            0.3942,
+            0.4701
+          ],
+          "geometry_ms": [
+            0.0956,
+            0.1676,
+            0.2109
+          ],
+          "constraints_ms": [
+            1.1921,
+            2.0326,
+            2.4463
+          ],
+          "responsibility_ms": [
+            0.0392,
+            0.07,
+            0.5456
+          ],
+          "qp_ms": [
+            0.0342,
+            0.0583,
+            0.085
+          ],
+          "qualification_ms": [
+            0.0117,
+            0.0242,
+            0.0504
+          ]
+        },
+        "first_step_ms": [
+          1.4908,
+          2.3072,
+          2.3239
+        ],
+        "pair_m": 0.275,
+        "wall_m": 0.2373,
+        "active_pairs": 15,
+        "steady_samples": 720
+      },
+      "8": {
+        "steady": {
+          "step_ms": [
+            2.1224,
+            3.408,
+            3.6933
+          ],
+          "step_per_robot_ms": [
+            0.2653,
+            0.426,
+            0.4617
+          ],
+          "geometry_ms": [
+            0.1426,
+            0.2529,
+            0.3112
+          ],
+          "constraints_ms": [
+            1.7876,
+            2.7272,
+            2.8654
+          ],
+          "responsibility_ms": [
+            0.0761,
+            0.2689,
+            0.3434
+          ],
+          "qp_ms": [
+            0.0653,
+            0.1919,
+            0.2551
+          ],
+          "qualification_ms": [
+            0.0189,
+            0.047,
+            0.1228
+          ]
+        },
+        "first_step_ms": [
+          3.367,
+          3.4242,
+          3.4253
+        ],
+        "pair_m": 0.242,
+        "wall_m": 0.4544,
+        "active_pairs": 28,
+        "steady_samples": 720
+      }
+    }
+  },
+  "gazebo_stage_d_confirmation": {
+    "source": "gazebo_timing_audit_summary.json",
+    "tasks": 240,
+    "execution_valid": 240,
+    "cells": {
+      "narrow_dmpc": {
+        "n": 30,
+        "normal_task_complete": 30,
+        "zero_tier2_task_complete": 0,
+        "certified_task_complete": 0,
+        "physical_contact_count": 0,
+        "below_20mm_count": 0,
+        "min_true_swept_clearance_mm": 76.127,
+        "mean_completion_time_s": 18.389,
+        "primary_timing_metric": "dmpc100ms_replan",
+        "total_timing_samples": 5555,
+        "task_median_p50_ms": 30.2295,
+        "task_median_p99_ms": 311.8817,
+        "task_max_p99_ms": 600.9924,
+        "worst_single_cycle_ms": 621.4794,
+        "over_budget_cycles": 1178,
+        "over_budget_fraction": 0.2121,
+        "dmpc_single_car_ocp_median_p50_p99_ms": [
+          15.0074,
+          277.9702
+        ],
+        "dmpc_20ms_hold": {
+          "samples": 22160,
+          "task_median_p50_ms": 2.4523,
+          "task_median_p99_ms": 3.2151,
+          "over_budget_cycles": 1,
+          "over_budget_fraction": 4.5e-05
+        },
+        "full20ms_chain": {
+          "samples": 27715,
+          "task_median_p50_ms": 2.6071,
+          "task_median_p99_ms": 244.3446,
+          "over_budget_cycles": 4531,
+          "over_budget_fraction": 0.1635
+        },
+        "tier2_fleet_cycles": 2475,
+        "rejected_cert_cycles": 2475,
+        "max_safety_slack": 1.0,
+        "max_measured_net_error": [
+          0.4124,
+          0.1172
+        ]
+      },
+      "narrow_full": {
+        "n": 30,
+        "normal_task_complete": 30,
+        "zero_tier2_task_complete": 30,
+        "certified_task_complete": 30,
+        "physical_contact_count": 0,
+        "below_20mm_count": 0,
+        "min_true_swept_clearance_mm": 75.989,
+        "mean_completion_time_s": 19.306,
+        "primary_timing_metric": "full20ms_chain",
+        "total_timing_samples": 29000,
+        "task_median_p50_ms": 2.8739,
+        "task_median_p99_ms": 3.9412,
+        "task_max_p99_ms": 4.959,
+        "worst_single_cycle_ms": 254.8379,
+        "over_budget_cycles": 13,
+        "over_budget_fraction": 0.0004,
+        "warm_20ms_chain": {
+          "samples": 28700,
+          "task_median_p50_ms": 2.8714,
+          "task_median_p99_ms": 3.9085,
+          "task_max_p99_ms": 4.8712,
+          "worst_single_cycle_ms": 254.8379,
+          "over_budget_cycles": 13
+        },
+        "tier2_fleet_cycles": 0,
+        "rejected_cert_cycles": 0,
+        "max_safety_slack": 0.0,
+        "max_measured_net_error": [
+          0.413,
+          0.3946
+        ]
+      },
+      "narrow_poly": {
+        "n": 30,
+        "normal_task_complete": 30,
+        "zero_tier2_task_complete": 30,
+        "certified_task_complete": 30,
+        "physical_contact_count": 0,
+        "below_20mm_count": 0,
+        "min_true_swept_clearance_mm": 71.72,
+        "mean_completion_time_s": 19.172,
+        "primary_timing_metric": "full20ms_chain",
+        "total_timing_samples": 28800,
+        "task_median_p50_ms": 2.487,
+        "task_median_p99_ms": 3.2825,
+        "task_max_p99_ms": 3.6395,
+        "worst_single_cycle_ms": 352.2088,
+        "over_budget_cycles": 9,
+        "over_budget_fraction": 0.0003,
+        "warm_20ms_chain": {
+          "samples": 28500,
+          "task_median_p50_ms": 2.4811,
+          "task_median_p99_ms": 3.2632,
+          "task_max_p99_ms": 3.6219,
+          "worst_single_cycle_ms": 131.8959,
+          "over_budget_cycles": 8
+        },
+        "tier2_fleet_cycles": 0,
+        "rejected_cert_cycles": 0,
+        "max_safety_slack": 0.0,
+        "max_measured_net_error": [
+          0.413,
+          0.3946
+        ]
+      },
+      "narrow_poly_robust": {
+        "n": 30,
+        "normal_task_complete": 20,
+        "zero_tier2_task_complete": 11,
+        "certified_task_complete": 11,
+        "physical_contact_count": 10,
+        "below_20mm_count": 10,
+        "min_true_swept_clearance_mm": -0.137,
+        "mean_completion_time_s": 23.266,
+        "primary_timing_metric": "full20ms_chain",
+        "total_timing_samples": 30185,
+        "task_median_p50_ms": 2.5,
+        "task_median_p99_ms": 3.2749,
+        "task_max_p99_ms": 4.3917,
+        "worst_single_cycle_ms": 61.482,
+        "over_budget_cycles": 13,
+        "over_budget_fraction": 0.0004,
+        "warm_20ms_chain": {
+          "samples": 29885,
+          "task_median_p50_ms": 2.5,
+          "task_median_p99_ms": 3.2625,
+          "task_max_p99_ms": 4.1434,
+          "worst_single_cycle_ms": 61.482,
+          "over_budget_cycles": 13
+        },
+        "tier2_fleet_cycles": 5950,
+        "rejected_cert_cycles": 5950,
+        "max_safety_slack": 1.5167,
+        "max_measured_net_error": [
+          0.4171,
+          1.1688
+        ]
+      },
+      "nearwall_main_dmpc": {
+        "n": 30,
+        "normal_task_complete": 30,
+        "zero_tier2_task_complete": 0,
+        "certified_task_complete": 0,
+        "physical_contact_count": 0,
+        "below_20mm_count": 0,
+        "min_true_swept_clearance_mm": 59.568,
+        "mean_completion_time_s": 18.398,
+        "primary_timing_metric": "dmpc100ms_replan",
+        "total_timing_samples": 5550,
+        "task_median_p50_ms": 160.4627,
+        "task_median_p99_ms": 607.3265,
+        "task_max_p99_ms": 644.5037,
+        "worst_single_cycle_ms": 824.962,
+        "over_budget_cycles": 3206,
+        "over_budget_fraction": 0.5777,
+        "dmpc_single_car_ocp_median_p50_p99_ms": [
+          59.0499,
+          314.3529
+        ],
+        "dmpc_20ms_hold": {
+          "samples": 22140,
+          "task_median_p50_ms": 2.4404,
+          "task_median_p99_ms": 3.4018,
+          "over_budget_cycles": 0,
+          "over_budget_fraction": 0.0
+        },
+        "full20ms_chain": {
+          "samples": 27690,
+          "task_median_p50_ms": 2.5986,
+          "task_median_p99_ms": 544.5533,
+          "over_budget_cycles": 5328,
+          "over_budget_fraction": 0.1924
+        },
+        "tier2_fleet_cycles": 7412,
+        "rejected_cert_cycles": 7412,
+        "max_safety_slack": 1.0,
+        "max_measured_net_error": [
+          0.4145,
+          0.2248
+        ]
+      },
+      "nearwall_main_full": {
+        "n": 30,
+        "normal_task_complete": 30,
+        "zero_tier2_task_complete": 30,
+        "certified_task_complete": 30,
+        "physical_contact_count": 0,
+        "below_20mm_count": 0,
+        "min_true_swept_clearance_mm": 58.124,
+        "mean_completion_time_s": 19.406,
+        "primary_timing_metric": "full20ms_chain",
+        "total_timing_samples": 29154,
+        "task_median_p50_ms": 2.7896,
+        "task_median_p99_ms": 3.6337,
+        "task_max_p99_ms": 4.0271,
+        "worst_single_cycle_ms": 957.6903,
+        "over_budget_cycles": 6,
+        "over_budget_fraction": 0.0002,
+        "warm_20ms_chain": {
+          "samples": 28854,
+          "task_median_p50_ms": 2.7895,
+          "task_median_p99_ms": 3.6168,
+          "task_max_p99_ms": 3.9978,
+          "worst_single_cycle_ms": 957.6903,
+          "over_budget_cycles": 6
+        },
+        "tier2_fleet_cycles": 0,
+        "rejected_cert_cycles": 0,
+        "max_safety_slack": 0.0,
+        "max_measured_net_error": [
+          0.413,
+          0.2928
+        ]
+      },
+      "nearwall_main_poly": {
+        "n": 30,
+        "normal_task_complete": 30,
+        "zero_tier2_task_complete": 30,
+        "certified_task_complete": 30,
+        "physical_contact_count": 0,
+        "below_20mm_count": 0,
+        "min_true_swept_clearance_mm": 49.144,
+        "mean_completion_time_s": 19.254,
+        "primary_timing_metric": "full20ms_chain",
+        "total_timing_samples": 28923,
+        "task_median_p50_ms": 2.4148,
+        "task_median_p99_ms": 3.1658,
+        "task_max_p99_ms": 3.3789,
+        "worst_single_cycle_ms": 27.9095,
+        "over_budget_cycles": 1,
+        "over_budget_fraction": 3.5e-05,
+        "warm_20ms_chain": {
+          "samples": 28623,
+          "task_median_p50_ms": 2.415,
+          "task_median_p99_ms": 3.1526,
+          "task_max_p99_ms": 3.3557,
+          "worst_single_cycle_ms": 27.9095,
+          "over_budget_cycles": 1
+        },
+        "tier2_fleet_cycles": 0,
+        "rejected_cert_cycles": 0,
+        "max_safety_slack": 0.0,
+        "max_measured_net_error": [
+          0.413,
+          0.3265
+        ]
+      },
+      "nearwall_main_poly_robust": {
+        "n": 30,
+        "normal_task_complete": 22,
+        "zero_tier2_task_complete": 3,
+        "certified_task_complete": 3,
+        "physical_contact_count": 8,
+        "below_20mm_count": 9,
+        "min_true_swept_clearance_mm": -0.129,
+        "mean_completion_time_s": 27.194,
+        "primary_timing_metric": "full20ms_chain",
+        "total_timing_samples": 36015,
+        "task_median_p50_ms": 2.4289,
+        "task_median_p99_ms": 3.3261,
+        "task_max_p99_ms": 4.9346,
+        "worst_single_cycle_ms": 79.5597,
+        "over_budget_cycles": 6,
+        "over_budget_fraction": 0.0002,
+        "warm_20ms_chain": {
+          "samples": 35715,
+          "task_median_p50_ms": 2.43,
+          "task_median_p99_ms": 3.3193,
+          "task_max_p99_ms": 4.8885,
+          "worst_single_cycle_ms": 79.5597,
+          "over_budget_cycles": 5
+        },
+        "tier2_fleet_cycles": 10895,
+        "rejected_cert_cycles": 10895,
+        "max_safety_slack": 1.5158,
+        "max_measured_net_error": [
+          0.4213,
+          1.218
+        ]
+      }
+    },
+    "quantile_unit": "median_across_task_specific_cycle_quantiles",
+    "first_seeds": {
+      "narrow": 910000,
+      "nearwall_main": 920000,
+      "nearwall_over": 920000
+    },
+    "paired_ci_available": true,
+    "paired_time_ci": {
+      "narrow_poly": [
+        0.1346,
+        0.1145,
+        0.1545,
+        30
+      ],
+      "narrow_dmpc": [
+        0.9177,
+        0.8594,
+        0.9783,
+        30
+      ],
+      "narrow_poly_robust": [
+        -3.9441,
+        -5.808,
+        -2.1984,
+        20
+      ],
+      "nearwall_main_poly": [
+        0.1519,
+        0.1263,
+        0.1744,
+        30
+      ],
+      "nearwall_main_dmpc": [
+        1.008,
+        0.9357,
+        1.0851,
+        30
+      ],
+      "nearwall_main_poly_robust": [
+        -7.5271,
+        -8.9008,
+        -5.9593,
+        21
+      ]
+    },
+    "result_batch": {
+      "source": "gazebo_physical_summaries",
+      "tasks": 2154,
+      "execution_valid": 2154,
+      "first_invalid_count": 1,
+      "after_retry_invalid_count": 0,
+      "primary_zero_event_upper_pct": {
+        "one_sided_95": 0.9969,
+        "simultaneous_4_95": 1.4549,
+        "pooled_598_95": 0.4997
+      },
+      "cells": {
+        "narrow_dmpc": {
+          "n": 299,
+          "norm": 299,
+          "zero_t2": 0,
+          "true_zero_t2": 0,
+          "cert": 0,
+          "contact": 0,
+          "lt20": 0,
+          "min_clr_mm": 38.1801,
+          "mean_t_s": 18.4021,
+          "t2_cyc": 38043,
+          "rej_cyc": 38043,
+          "unqual_tasks": 299,
+          "after_rej_tasks": 299,
+          "max_slack": 1.0
+        },
+        "narrow_full": {
+          "n": 299,
+          "norm": 299,
+          "zero_t2": 299,
+          "true_zero_t2": 299,
+          "cert": 299,
+          "contact": 0,
+          "lt20": 0,
+          "min_clr_mm": 35.7654,
+          "mean_t_s": 19.3977,
+          "t2_cyc": 0,
+          "rej_cyc": 0,
+          "unqual_tasks": 0,
+          "after_rej_tasks": 0,
+          "max_slack": 0.0
+        },
+        "narrow_poly_robust": {
+          "n": 60,
+          "norm": 41,
+          "zero_t2": 15,
+          "true_zero_t2": 16,
+          "cert": 15,
+          "contact": 19,
+          "lt20": 20,
+          "min_clr_mm": -0.1371,
+          "mean_t_s": 24.8463,
+          "t2_cyc": 16319,
+          "rej_cyc": 16319,
+          "unqual_tasks": 44,
+          "after_rej_tasks": 44,
+          "max_slack": 1.5781
+        },
+        "narrow_poly": {
+          "n": 299,
+          "norm": 299,
+          "zero_t2": 299,
+          "true_zero_t2": 299,
+          "cert": 299,
+          "contact": 0,
+          "lt20": 0,
+          "min_clr_mm": 34.9431,
+          "mean_t_s": 19.2719,
+          "t2_cyc": 0,
+          "rej_cyc": 0,
+          "unqual_tasks": 0,
+          "after_rej_tasks": 0,
+          "max_slack": 0.0
+        },
+        "nearwall_main_dmpc": {
+          "n": 299,
+          "norm": 299,
+          "zero_t2": 0,
+          "true_zero_t2": 0,
+          "cert": 0,
+          "contact": 0,
+          "lt20": 0,
+          "min_clr_mm": 38.0109,
+          "mean_t_s": 18.4076,
+          "t2_cyc": 61918,
+          "rej_cyc": 61918,
+          "unqual_tasks": 299,
+          "after_rej_tasks": 299,
+          "max_slack": 1.0
+        },
+        "nearwall_main_full": {
+          "n": 299,
+          "norm": 299,
+          "zero_t2": 299,
+          "true_zero_t2": 299,
+          "cert": 299,
+          "contact": 0,
+          "lt20": 0,
+          "min_clr_mm": 38.5412,
+          "mean_t_s": 19.389,
+          "t2_cyc": 0,
+          "rej_cyc": 0,
+          "unqual_tasks": 0,
+          "after_rej_tasks": 0,
+          "max_slack": 0.0
+        },
+        "nearwall_main_poly_robust": {
+          "n": 60,
+          "norm": 46,
+          "zero_t2": 12,
+          "true_zero_t2": 13,
+          "cert": 12,
+          "contact": 14,
+          "lt20": 16,
+          "min_clr_mm": -0.141,
+          "mean_t_s": 26.5503,
+          "t2_cyc": 20642,
+          "rej_cyc": 20642,
+          "unqual_tasks": 47,
+          "after_rej_tasks": 47,
+          "max_slack": 1.5481
+        },
+        "nearwall_main_poly": {
+          "n": 299,
+          "norm": 299,
+          "zero_t2": 299,
+          "true_zero_t2": 299,
+          "cert": 299,
+          "contact": 0,
+          "lt20": 0,
+          "min_clr_mm": 33.0547,
+          "mean_t_s": 19.2679,
+          "t2_cyc": 0,
+          "rej_cyc": 0,
+          "unqual_tasks": 0,
+          "after_rej_tasks": 0,
+          "max_slack": 0.0
+        },
+        "nearwall_over_dmpc": {
+          "n": 60,
+          "norm": 60,
+          "zero_t2": 0,
+          "true_zero_t2": 0,
+          "cert": 0,
+          "contact": 0,
+          "lt20": 0,
+          "min_clr_mm": 23.7229,
+          "mean_t_s": 18.4231,
+          "t2_cyc": 14901,
+          "rej_cyc": 14901,
+          "unqual_tasks": 60,
+          "after_rej_tasks": 60,
+          "max_slack": 1.0
+        },
+        "nearwall_over_full": {
+          "n": 60,
+          "norm": 53,
+          "zero_t2": 47,
+          "true_zero_t2": 53,
+          "cert": 47,
+          "contact": 0,
+          "lt20": 0,
+          "min_clr_mm": 47.3783,
+          "mean_t_s": 19.3419,
+          "t2_cyc": 7,
+          "rej_cyc": 7,
+          "unqual_tasks": 0,
+          "after_rej_tasks": 0,
+          "max_slack": 31.9109
+        },
+        "nearwall_over_poly_robust": {
+          "n": 60,
+          "norm": 42,
+          "zero_t2": 6,
+          "true_zero_t2": 7,
+          "cert": 6,
+          "contact": 18,
+          "lt20": 24,
+          "min_clr_mm": -0.7684,
+          "mean_t_s": 26.5587,
+          "t2_cyc": 23540,
+          "rej_cyc": 23540,
+          "unqual_tasks": 53,
+          "after_rej_tasks": 53,
+          "max_slack": 2.2896
+        },
+        "nearwall_over_poly": {
+          "n": 60,
+          "norm": 59,
+          "zero_t2": 41,
+          "true_zero_t2": 47,
+          "cert": 41,
+          "contact": 0,
+          "lt20": 0,
+          "min_clr_mm": 26.9962,
+          "mean_t_s": 19.248,
+          "t2_cyc": 71,
+          "rej_cyc": 71,
+          "unqual_tasks": 12,
+          "after_rej_tasks": 12,
+          "max_slack": 0.7431
+        }
+      },
+      "paired_time_ci": {
+        "narrow_poly": [
+          0.1257,
+          0.1148,
+          0.1359,
+          299
+        ],
+        "narrow_dmpc": [
+          0.9956,
+          0.9685,
+          1.0228,
+          299
+        ],
+        "narrow_poly_robust": [
+          -5.3156,
+          -6.6381,
+          -3.9713,
+          40
+        ],
+        "nearwall_main_poly": [
+          0.1211,
+          0.1092,
+          0.1323,
+          299
+        ],
+        "nearwall_main_dmpc": [
+          0.9814,
+          0.9535,
+          1.0103,
+          299
+        ],
+        "nearwall_main_poly_robust": [
+          -6.9001,
+          -8.1646,
+          -5.5842,
+          44
+        ],
+        "nearwall_over_poly": [
+          0.1601,
+          0.1434,
+          0.1768,
+          52
+        ],
+        "nearwall_over_dmpc": [
+          0.9194,
+          0.8774,
+          0.9638,
+          53
+        ],
+        "nearwall_over_poly_robust": [
+          -5.584,
+          -6.9271,
+          -4.2092,
+          34
+        ]
+      },
+      "mcnemar_cert": {
+        "narrow_poly": [
+          0,
+          0,
+          1.0
+        ],
+        "narrow_dmpc": [
+          299,
+          0,
+          9.82e-91
+        ],
+        "narrow_poly_robust": [
+          45,
+          0,
+          2.84e-14
+        ],
+        "nearwall_main_poly": [
+          0,
+          0,
+          1.0
+        ],
+        "nearwall_main_dmpc": [
+          299,
+          0,
+          9.82e-91
+        ],
+        "nearwall_main_poly_robust": [
+          48,
+          0,
+          3.55e-15
+        ],
+        "nearwall_over_poly": [
+          7,
+          1,
+          0.0352
+        ],
+        "nearwall_over_dmpc": [
+          47,
+          0,
+          7.11e-15
+        ],
+        "nearwall_over_poly_robust": [
+          41,
+          0,
+          4.55e-13
+        ]
+      },
+      "holm16_p": {
+        "narrow_dmpc_cert_sup": 1.57e-89,
+        "narrow_dmpc_zt2_sup": 1.57e-89,
+        "nearwall_main_dmpc_cert_sup": 1.57e-89,
+        "nearwall_main_dmpc_zt2_sup": 1.57e-89,
+        "narrow_poly_loss90_ni": 0.0006,
+        "narrow_dmpc_loss90_ni": 0.0006,
+        "nearwall_main_poly_loss90_ni": 0.0006,
+        "nearwall_main_dmpc_loss90_ni": 0.0006,
+        "narrow_poly_safety_ni": 0.3963,
+        "narrow_dmpc_safety_ni": 0.3963,
+        "nearwall_main_poly_safety_ni": 0.3963,
+        "nearwall_main_dmpc_safety_ni": 0.3963,
+        "narrow_poly_cert_sup": 1.0,
+        "narrow_poly_zt2_sup": 1.0,
+        "nearwall_main_poly_cert_sup": 1.0,
+        "nearwall_main_poly_zt2_sup": 1.0
+      }
+    }
+  }
+}

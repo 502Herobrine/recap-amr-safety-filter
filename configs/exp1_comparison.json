@@ -1,0 +1,10 @@
+{
+  "description": "First paired Exp 1 pilot: Full and circumscribed Disk-HOCBF with the same planner and initial stopping-backup admission",
+  "seed_count": 20,
+  "first_seed": 0,
+  "initial_jitter": [0.05, 0.01, 0.03490658503988659, 0.01, 0.01],
+  "linear_hocbf": {"k1": 2.0},
+  "stagnation_window_s": 10.0,
+  "stagnation_position_span_m": 0.001,
+  "stagnation_goal_progress_m": 0.001
+}
