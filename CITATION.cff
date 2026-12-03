@@ -10,6 +10,11 @@ authors:
 license: MIT
 version: "1.0.0"
 date-released: "2026-12-03"
+repository-code: "https://github.com/502Herobrine/recap-amr-safety-filter"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24775508"
+    description: "Zenodo frozen benchmark summary dataset (v1.0.0)"
 keywords:
   - control barrier functions
   - autonomous mobile robots

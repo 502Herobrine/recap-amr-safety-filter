@@ -7,6 +7,6 @@
 
 The complete per-task audited summary archive (`recap-amr-benchmark-dataset-v1.tar.gz`, ~2.9 MB compressed) containing all 2,154 Gazebo physical-outcome task summaries, all 240 CPU-pinned timing task summaries, the full 2,704-run Python study summary, responsibility-projection activation statistics, native C++ scalability records, and protocol SHA-256 digests is archived on Zenodo:
 
-- **DOI:** `10.5281/zenodo.XXXXXXX` *(placeholder — to be updated upon publication)*
+- **DOI:** [https://doi.org/10.5281/zenodo.24775508](https://doi.org/10.5281/zenodo.24775508) (`10.5281/zenodo.24775508`)
 
 Use `scripts/verify_dataset_reproduction.py` to independently recompute every cell in `benchmark_results.json` from the Zenodo archive.

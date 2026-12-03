@@ -1,10 +1,10 @@
 # RECAP: Certified Distributed Safety Filtering for Rectangular Differential-Drive Mobile Robots in Narrow Corridors
 
-Official code repository accompanying the manuscript submitted to ***Robotics and Autonomous Systems*** (Elsevier).
+Official code repository accompanying the manuscript *"RECAP: Certified Distributed Safety Filtering for Rectangular Differential-Drive Mobile Robots in Narrow Corridors"*.
 
 **Author:** Tong Hu (`t_hu@stu.cqu.edu.cn`), College of Mechanical and Vehicle Engineering, Chongqing University, Chongqing 400044, China.
 
-**Benchmark Dataset (Zenodo):** `https://doi.org/10.5281/zenodo.XXXXXXX` *(placeholder — to be updated upon Zenodo release)*.
+**Benchmark Dataset (Zenodo):** [https://doi.org/10.5281/zenodo.24775508](https://doi.org/10.5281/zenodo.24775508) (`10.5281/zenodo.24775508`).
 
 ---
 
@@ -118,11 +118,13 @@ This project is released under the [MIT License](LICENSE).
 If you find this repository or benchmark dataset useful in your research, please cite:
 
 ```bibtex
-@article{hu2026recap,
-  author  = {Hu, Tong},
-  title   = {{RECAP}: Certified Distributed Safety Filtering for Rectangular Differential-Drive Mobile Robots in Narrow Corridors},
-  journal = {Robotics and Autonomous Systems},
-  year    = {2026},
-  note    = {Submitted}
+@misc{hu2026recap_dataset,
+  author    = {Hu, Tong},
+  title     = {{RECAP}: Frozen Benchmark Summary Dataset for Rectangular Differential-Drive Multi-AMR Safety Filtering in Narrow Corridors},
+  publisher = {Zenodo},
+  version   = {1.0.0},
+  year      = {2026},
+  doi       = {10.5281/zenodo.24775508},
+  url       = {https://doi.org/10.5281/zenodo.24775508}
 }
 ```
